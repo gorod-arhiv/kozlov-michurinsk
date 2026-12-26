@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Панель управления — Козлов — Мичуринск</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface-alt: #ece6d9;
+      --ink: #1e2420;
+      --ink-muted: #566059;
+      --accent: #2c5e3b;
+      --accent-hover: #21482c;
+      --accent-soft: #e3efe6;
+      --burgundy: #7a2e2b;
+      --burgundy-soft: #f5e5e3;
+      --gold: #b08030;
+      --gold-soft: #f6eedc;
+      --border: rgba(44, 94, 59, 0.22);
+      --shadow: 0 8px 28px rgba(30, 36, 32, 0.08);
+      --shadow-lg: 0 18px 46px rgba(30, 36, 32, 0.16);
+      --radius: 14px;
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body.dark {
+      --bg: #121714;
+      --surface: #1b221e;
+      --surface-alt: #242d27;
+      --ink: #eef2ee;
+      --ink-muted: #a3b0a7;
+      --accent: #4c9a63;
+      --accent-hover: #3f8453;
+      --accent-soft: rgba(76, 154, 99, 0.18);
+      --burgundy: #cf6e69;
+      --burgundy-soft: rgba(207, 110, 105, 0.16);
+      --gold: #d4a656;
+      --gold-soft: rgba(212, 166, 86, 0.15);
+      --border: rgba(163, 176, 167, 0.22);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Login screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .login-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .login-card h1 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+    .login-card p {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+    .login-error {
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      padding: 0 6px;
+    }
+    .brand h2 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+    .brand small {
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+    .nav-count {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+    .nav-btn.active .nav-count {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .main {
+      padding: 28px 32px 60px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .topbar h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(176, 128, 48, 0.3);
+    }
+    .status-pill.online {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      border-color: rgba(122, 46, 43, 0.25);
+    }
+    .btn-danger:hover { filter: brightness(0.95); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .kpi-label {
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+    .card p.muted {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-input { max-width: 280px; }
+    .filter-select { max-width: 220px; }
+
+    /* List items */
+    .item-list {
+      display: grid;
+      gap: 12px;
+    }
+    .item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .item-thumb {
+      width: 72px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+    .item-body { flex: 1; min-width: 0; }
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag.gold { background: var(--gold-soft); color: var(--gold); }
+    .tag.burgundy { background: var(--burgundy-soft); color: var(--burgundy); }
+    .item-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+    .item-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+    }
+
+    /* Form grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .code-box {
+      background: #171d19;
+      color: #dce7de;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.45;
+      margin: 10px 0 12px;
+    }
+
+    .log-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    .switch-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 14, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; }
+      .main { padding: 18px 14px 50px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .item-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <span class="login-badge">Города-архивы</span>
+      <h1>Панель управления</h1>
+      <p>Козлов — Мичуринск (2026–2045). Введите пароль администратора для доступа к базе данных.</p>
+      <div id="loginError" class="login-error hidden">Неверный пароль. Попробуйте снова.</div>
+      <form id="loginForm">
+        <div class="form-group" style="text-align:left;">
+          <label for="loginPassword">Пароль администратора</label>
+          <input type="password" id="loginPassword" placeholder="Введите пароль" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Войти в панель</button>
+      </form>
+      <p style="margin-top:14px; font-size:0.78rem; color:var(--ink-muted);">
+        Пароль по умолчанию: <code>admin2026</code> (сменить можно в разделе «Настройки»).
+      </p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Козлов — Мичуринск</h2>
+        <small>Админ-панель проекта</small>
+      </div>
+
+      <nav class="nav-list" aria-label="Разделы панели">
+        <button class="nav-btn active" data-section="dashboard">
+          <span>Обзор</span>
+        </button>
+        <button class="nav-btn" data-section="memories">
+          <span>Карта памяти</span>
+          <span class="nav-count" id="cntMemories">0</span>
+        </button>
+        <button class="nav-btn" data-section="crafts">
+          <span>Ремёсла и смыслы</span>
+          <span class="nav-count" id="cntCrafts">0</span>
+        </button>
+        <button class="nav-btn" data-section="ideas">
+          <span>Идеи будущего</span>
+          <span class="nav-count" id="cntIdeas">0</span>
+        </button>
+        <button class="nav-btn" data-section="dialogues">
+          <span>Диалог поколений</span>
+          <span class="nav-count" id="cntDialogues">0</span>
+        </button>
+        <button class="nav-btn" data-section="users">
+          <span>Пользователи</span>
+          <span class="nav-count" id="cntUsers">0</span>
+        </button>
+        <button class="nav-btn" data-section="database">
+          <span>База данных</span>
+        </button>
+        <button class="nav-btn" data-section="settings">
+          <span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-outline btn-sm">← Открыть сайт</a>
+        <button class="btn btn-outline btn-sm" id="themeToggleBtn">Сменить тему</button>
+        <button class="btn btn-danger btn-sm" id="logoutBtn">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Обзор базы данных</h1>
+        <div class="topbar-actions">
+          <span class="status-pill" id="cloudStatusPill">
+            <span class="status-dot"></span>
+            <span id="cloudStatusText">Локальная БД (браузер)</span>
+          </span>
+          <button class="btn btn-outline btn-sm" id="quickExportBtn">Скачать JSON</button>
+          <button class="btn btn-primary btn-sm hidden" id="quickCloudPushBtn">Сохранить в облако</button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section id="sec-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiMemories">0</div>
+            <div class="kpi-label">Меток на карте памяти</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiCrafts">0</div>
+            <div class="kpi-label">Ремёсел и смыслов</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiIdeas">0</div>
+            <div class="kpi-label">Идей будущего</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiDialogues">0</div>
+            <div class="kpi-label">Записей диалога</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiVotes">0</div>
+            <div class="kpi-label">Всего голосов</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiUsers">0</div>
+            <div class="kpi-label">Пользователей</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Как устроено сохранение данных</h3>
+          <p class="muted">
+            Панель использует тот же ключ хранилища <code>kozlov_michurinsk_archive_v4</code>, что и основной сайт <code>index.html</code>. Любые изменения сразу видны на вашем сайте в этом же браузере.
+          </p>
+          <p class="muted" style="margin-bottom:0;">
+            Чтобы база данных была <strong>единой для всех посетителей</strong> (не только в вашем браузере), подключите бесплатную облачную базу <strong>Supabase</strong> во вкладке «База данных».
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Быстрые действия</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
+            <button class="btn btn-primary" data-quick-add="memories">+ Новая метка памяти</button>
+            <button class="btn btn-outline" data-quick-add="crafts">+ Новое ремесло</button>
+            <button class="btn btn-outline" data-quick-add="ideas">+ Новая идея 2035–2045</button>
+            <button class="btn btn-outline" data-quick-add="dialogues">+ Запись диалога</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memories -->
+      <section id="sec-memories" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-input" id="searchMemories" placeholder="Поиск по названию, году, автору..." />
+            <select class="filter-select" id="filterEra">
+              <option value="all">Все слои времени</option>
+              <option value="past">Козлов (Прошлое)</option>
+              <option value="present">Мичуринск (2026)</option>
+              <option value="future">Видение (2035–2045)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" data-add="memories">+ Добавить метку</button>
+        </div>
+        <div id="listMemories" class="item-list"></div>
+      </section>
+
+      <!-- Crafts -->
+      <section id="sec-crafts" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-input" id="searchCrafts" placeholder="Поиск по ремёслам..." />
+            <select class="filter-select" id="filterCraftCat">
+              <option value="all">Все категории</option>
+              <option value="Ремёсла">Ремёсла</option>
+              <option value="Рецепты и традиции">Рецепты и традиции</option>
+              <option value="Наука и агроинженерия">Наука и агроинженерия</option>
+              <option value="Экология">Экология</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" data-add="crafts">+ Добавить запись</button>
+        </div>
+        <div id="listCrafts" class="item-list"></div>
+      </section>
+
+      <!-- Ideas -->
+      <section id="sec-ideas" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-input" id="searchIdeas" placeholder="Поиск по идеям будущего..." />
+          </div>
+          <button class="btn btn-primary" data-add="ideas">+ Добавить идею</button>
+        </div>
+        <div id="listIdeas" class="item-list"></div>
+      </section>
+
+      <!-- Dialogues -->
+      <section id="sec-dialogues" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-input" id="searchDialogues" placeholder="Поиск по диалогу поколений..." />
+            <select class="filter-select" id="filterDialogueTag">
+              <option value="all">Все метки</option>
+              <option value="Оцифровка">Оцифровка</option>
+              <option value="Наставничество">Наставничество</option>
+              <option value="Сценарий 2036">Сценарий 2036</option>
+              <option value="Рукопись">Рукопись</option>
+              <option value="Воспоминание">Воспоминание</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" data-add="dialogues">+ Добавить запись</button>
+        </div>
+        <div id="listDialogues" class="item-list"></div>
+      </section>
+
+      <!-- Users -->
+      <section id="sec-users" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" class="search-input" id="searchUsers" placeholder="Поиск по ФИО или телефону..." />
+          </div>
+        </div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ФИО</th>
+                  <th>Телефон</th>
+                  <th>Дата рождения</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="tableUsers"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Database & Cloud Sync -->
+      <section id="sec-database" class="hidden">
+        <div class="card">
+          <h3>Подключение облачной базы данных (Supabase)</h3>
+          <p class="muted">
+            GitHub Pages — статический хостинг без сервера. Подключите бесплатный проект на <strong>supabase.com</strong>, чтобы база данных сохранялась в облаке (PostgreSQL) и была общей для всех устройств.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sbUrl">Supabase Project URL</label>
+              <input type="url" id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" />
+            </div>
+            <div class="form-group">
+              <label for="sbKey">Supabase Anon (public) Key</label>
+              <input type="text" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+            </div>
+            <div class="form-group">
+              <label for="sbTable">Название таблицы</label>
+              <input type="text" id="sbTable" value="archive_store" />
+            </div>
+            <div class="form-group">
+              <label for="sbRowId">ID записи базы</label>
+              <input type="text" id="sbRowId" value="main" />
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <input type="checkbox" id="sbAutoSync" />
+            <label for="sbAutoSync" style="color:var(--ink); font-weight:500;">Автоматически отправлять изменения в Supabase при сохранении</label>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+            <button class="btn btn-primary" id="saveCloudCfgBtn">Сохранить настройки</button>
+            <button class="btn btn-outline" id="testCloudBtn">Проверить подключение</button>
+            <button class="btn btn-outline" id="pushCloudBtn">Отправить базу в облако ↑</button>
+            <button class="btn btn-outline" id="pullCloudBtn">Загрузить базу из облака ↓</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label style="display:block; margin-bottom:6px;">Журнал синхронизации</label>
+            <div id="syncLog" class="log-box">Ожидание действий...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Готовый SQL для создания таблицы в Supabase</h3>
+          <p class="muted">
+            В панели Supabase откройте <strong>SQL Editor → New query</strong>, вставьте код ниже и нажмите <strong>Run</strong>.
+          </p>
+          <div class="code-box" id="sqlSnippet">create table if not exists public.archive_store (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.archive_store enable row level security;
+
+create policy "Allow public read" on public.archive_store
+  for select using (true);
+
+create policy "Allow public upsert" on public.archive_store
+  for insert with check (true);
+
+create policy "Allow public update" on public.archive_store
+  for update using (true);</div>
+          <button class="btn btn-outline btn-sm" id="copySqlBtn">Скопировать SQL</button>
+          <p class="muted" style="margin-top:10px; margin-bottom:0; font-size:0.8rem;">
+            Важно: эти политики позволяют запись по публичному ключу для быстрого старта. Перед массовым запуском проекта настройте Supabase Auth и ограничьте запись только для вашей учётной записи администратора.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Резервная копия JSON (локально)</h3>
+          <p class="muted">
+            Экспорт и импорт полностью совместимы с блоком резервного копирования на основном сайте <code>index.html</code>.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary" id="exportJsonBtn">Экспортировать JSON</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              Импортировать JSON
+              <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+            </label>
+            <button class="btn btn-danger" id="clearDbBtn">Очистить локальную базу</button>
+          </div>
+          <p id="storageSizeInfo" style="margin-top:12px; font-size:0.82rem; color:var(--ink-muted);"></p>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="sec-settings" class="hidden">
+        <div class="card">
+          <h3>Смена пароля администратора</h3>
+          <p class="muted">Пароль хранится в браузере в виде хэша SHA-256. Используется для защиты входа в эту панель.</p>
+          <form id="changePasswordForm" style="max-width:420px;">
+            <div class="form-group">
+              <label for="newPass1">Новый пароль</label>
+              <input type="password" id="newPass1" minlength="4" required placeholder="Минимум 4 символа" />
+            </div>
+            <div class="form-group">
+              <label for="newPass2">Повторите пароль</label>
+              <input type="password" id="newPass2" minlength="4" required placeholder="Повторите новый пароль" />
+            </div>
+            <button type="submit" class="btn btn-primary">Обновить пароль</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Ссылка на панель</h3>
+          <p class="muted" style="margin-bottom:6px;">
+            После загрузки <code>admin.html</code> в корень репозитория GitHub панель будет открываться по адресу:
+          </p>
+          <div class="code-box" style="margin-bottom:0;">https://suharev0501-spec.github.io/kozlov-michurinsk/admin.html</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CRUD Modal -->
+  <div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Запись</h3>
+        <button class="btn btn-outline btn-sm" id="closeModalBtn">✕</button>
+      </div>
+      <form id="editForm">
+        <div id="modalFields"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="cancelModalBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kozlov_michurinsk_archive_v4';
+      const CLOUD_CFG_KEY = 'km_admin_cloud_cfg_v1';
+      const PASS_HASH_KEY = 'km_admin_pass_hash_v1';
+      const SESSION_KEY = 'km_admin_logged_in_v1';
+      const DEFAULT_PASS = 'admin2026';
+
+      const ERA_LABELS = {
+        past: 'Козлов (Прошлое)',
+        present: 'Мичуринск (2026)',
+        future: 'Видение (2035–2045)'
+      };
+
+      const EMPTY_DATA = {
+        memories: [],
+        crafts: [],
+        ideas: [],
+        dialogues: [],
+        users: [],
+        currentUserPhone: null,
+        userVotes: {}
+      };
+
+      let state = loadState();
+      let cloudCfg = loadCloudCfg();
+      let editingCtx = null; // { type: 'memories'|'crafts'|'ideas'|'dialogues', id: string|null }
+
+      // ---------- Helpers ----------
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function logSync(msg) {
+        const el = document.getElementById('syncLog');
+        const ts = new Date().toLocaleTimeString('ru-RU');
+        const line = `[${ts}] ${msg}`;
+        el.textContent = el.textContent === 'Ожидание действий...' ? line : `${line}\n${el.textContent}`;
+      }
+
+      async function sha256(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(text);
+          const hash = await crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback for non-secure context (file://)
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv_' + (h >>> 0).toString(16);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), p);
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(EMPTY_DATA));
+      }
+
+      function saveState(skipAutoSync = false) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Ошибка: недостаточно места в localStorage');
+          logSync('Ошибка записи в localStorage: ' + e.message);
+        }
+        updateStorageInfo();
+        renderAll();
+        if (!skipAutoSync && cloudCfg.autoSync && isCloudConfigured()) {
+          pushToCloud(true);
+        }
+      }
+
+      function loadCloudCfg() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CFG_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { url: '', key: '', table: 'archive_store', rowId: 'main', autoSync: false };
+      }
+
+      function saveCloudCfg() {
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+        updateCloudUI();
+      }
+
+      function isCloudConfigured() {
+        return Boolean(cloudCfg.url && cloudCfg.key && cloudCfg.table && cloudCfg.rowId);
+      }
+
+      function updateCloudUI() {
+        const pill = document.getElementById('cloudStatusPill');
+        const txt = document.getElementById('cloudStatusText');
+        const pushBtn = document.getElementById('quickCloudPushBtn');
+        if (isCloudConfigured()) {
+          pill.classList.add('online');
+          txt.textContent = cloudCfg.autoSync ? 'Supabase: автосохранение' : 'Supabase: подключён';
+          pushBtn.classList.remove('hidden');
+        } else {
+          pill.classList.remove('online');
+          txt.textContent = 'Локальная БД (браузер)';
+          pushBtn.classList.add('hidden');
+        }
+      }
+
+      function updateStorageInfo() {
+        const raw = localStorage.getItem(STORAGE_KEY) || '';
+        const kb = (new Blob([raw]).size / 1024).toFixed(1);
+        const el = document.getElementById('storageSizeInfo');
+        if (el) el.textContent = `Текущий размер локальной базы (${STORAGE_KEY}): ${kb} КБ`;
+      }
+
+      // ---------- Supabase REST API ----------
+      function sbEndpoint() {
+        return cloudCfg.url.replace(/\/+$/, '') + '/rest/v1/' + encodeURIComponent(cloudCfg.table);
+      }
+
+      function sbHeaders(extra = {}) {
+        return Object.assign({
+          'apikey': cloudCfg.key,
+          'Authorization': 'Bearer ' + cloudCfg.key,
+          'Content-Type': 'application/json'
+        }, extra);
+      }
+
+      async function testCloudConnection() {
+        if (!isCloudConfigured()) {
+          showToast('Заполните URL и Anon Key Supabase');
+          return;
+        }
+        try {
+          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=id,updated_at`, {
+            headers: sbHeaders()
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          const rows = await res.json();
+          logSync(`Подключение успешно! Найдено записей: ${rows.length}.`);
+          showToast('Supabase подключён!');
+        } catch (e) {
+          logSync('Ошибка проверки: ' + e.message);
+          showToast('Ошибка подключения к Supabase');
+        }
+      }
+
+      async function pushToCloud(silent = false) {
+        if (!isCloudConfigured()) {
+          if (!silent) showToast('Сначала настройте Supabase');
+          return;
+        }
+        try {
+          const payload = {
+            id: cloudCfg.rowId,
+            data: state,
+            updated_at: new Date().toISOString()
+          };
+          const res = await fetch(`${sbEndpoint()}?on_conflict=id`, {
+            method: 'POST',
+            headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          logSync('База успешно сохранена в Supabase.');
+          if (!silent) showToast('Сохранено в облако Supabase');
+        } catch (e) {
+          logSync('Ошибка отправки в облако: ' + e.message);
+          if (!silent) showToast('Не удалось сохранить в облако');
+        }
+      }
+
+      async function pullFromCloud() {
+        if (!isCloudConfigured()) {
+          showToast('Сначала настройте Supabase');
+          return;
+        }
+        try {
+          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=data,updated_at`, {
+            headers: sbHeaders()
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+          const rows = await res.json();
+          if (!rows.length || !rows[0].data) {
+            logSync('В облаке пока нет записи с ID "' + cloudCfg.rowId + '".');
+            showToast('В облаке пока пусто');
+            return;
+          }
+          state = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), rows[0].data);
+          saveState(true);
+          logSync(`База загружена из Supabase (обновлено: ${new Date(rows[0].updated_at).toLocaleString('ru-RU')}).`);
+          showToast('База загружена из облака');
+        } catch (e) {
+          logSync('Ошибка загрузки из облака: ' + e.message);
+          showToast('Ошибка загрузки из Supabase');
+        }
+      }
+
+      // ---------- Auth ----------
+      async function initAuth() {
+        if (sessionStorage.getItem(SESSION_KEY) === '1') {
+          showApp();
+        }
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('loginPassword').value;
+          const storedHash = localStorage.getItem(PASS_HASH_KEY) || await sha256(DEFAULT_PASS);
+          const inputHash = await sha256(input);
+          if (inputHash === storedHash) {
+            sessionStorage.setItem(SESSION_KEY, '1');
+            document.getElementById('loginError').classList.add('hidden');
+            showApp();
+          } else {
+            document.getElementById('loginError').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const p1 = document.getElementById('newPass1').value;
+          const p2 = document.getElementById('newPass2').value;
+          if (p1 !== p2) {
+            showToast('Пароли не совпадают');
+            return;
+          }
+          const h = await sha256(p1);
+          localStorage.setItem(PASS_HASH_KEY, h);
+          document.getElementById('newPass1').value = '';
+          document.getElementById('newPass2').value = '';
+          showToast('Пароль администратора обновлён');
+        });
+      }
+
+      function showApp() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        // Hydrate cloud inputs
+        document.getElementById('sbUrl').value = cloudCfg.url || '';
+        document.getElementById('sbKey').value = cloudCfg.key || '';
+        document.getElementById('sbTable').value = cloudCfg.table || 'archive_store';
+        document.getElementById('sbRowId').value = cloudCfg.rowId || 'main';
+        document.getElementById('sbAutoSync').checked = Boolean(cloudCfg.autoSync);
+        updateCloudUI();
+        updateStorageInfo();
+        renderAll();
+      }
+
+      // ---------- Navigation ----------
+      const TITLES = {
+        dashboard: 'Обзор базы данных',
+        memories: 'Карта памяти',
+        crafts: 'Ремёсла и смыслы',
+        ideas: 'Конструктор будущего (2035–2045)',
+        dialogues: 'Диалог поколений',
+        users: 'Зарегистрированные пользователи',
+        database: 'База данных и облако',
+        settings: 'Настройки панели'
+      };
+
+      function switchSection(name) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === name));
+        document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'sec-' + name));
+        document.getElementById('pageTitle').textContent = TITLES[name] || 'Панель управления';
+      }
+
+      // ---------- Renderers ----------
+      function renderAll() {
+        const mems = state.memories || [];
+        const crafts = state.crafts || [];
+        const ideas = state.ideas || [];
+        const dialogues = state.dialogues || [];
+        const users = state.users || [];
+        const totalVotes = ideas.reduce((acc, i) => acc + (Number(i.votes) || 0), 0);
+
+        document.getElementById('cntMemories').textContent = mems.length;
+        document.getElementById('cntCrafts').textContent = crafts.length;
+        document.getElementById('cntIdeas').textContent = ideas.length;
+        document.getElementById('cntDialogues').textContent = dialogues.length;
+        document.getElementById('cntUsers').textContent = users.length;
+
+        document.getElementById('kpiMemories').textContent = mems.length;
+        document.getElementById('kpiCrafts').textContent = crafts.length;
+        document.getElementById('kpiIdeas').textContent = ideas.length;
+        document.getElementById('kpiDialogues').textContent = dialogues.length;
+        document.getElementById('kpiVotes').textContent = totalVotes;
+        document.getElementById('kpiUsers').textContent = users.length;
+
+        renderMemories();
+        renderCrafts();
+        renderIdeas();
+        renderDialogues();
+        renderUsers();
+      }
+
+      function renderMemories() {
+        const q = (document.getElementById('searchMemories').value || '').toLowerCase();
+        const era = document.getElementById('filterEra').value;
+        const list = (state.memories || []).filter(m => {
+          if (era !== 'all' && m.era !== era) return false;
+          const hay = `${m.title} ${m.year} ${m.author} ${m.desc}`.toLowerCase();
+          return !q || hay.includes(q);
+        });
+        const wrap = document.getElementById('listMemories');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-state">Записей пока нет. Нажмите «+ Добавить метку» или импортируйте JSON с сайта.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map(m => `
+          <div class="item-row">
+            ${m.img ? `<img class="item-thumb" src="${escapeHtml(m.img)}" alt="" />` : ''}
+            <div class="item-body">
+              <div class="item-meta">
+                <span class="tag ${m.era === 'future' ? 'gold' : m.era === 'past' ? 'burgundy' : ''}">${escapeHtml(ERA_LABELS[m.era] || m.era)}</span>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(m.year || '')}</span>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(m.lat)}, ${escapeHtml(m.lng)}</span>
+              </div>
+              <div class="item-title">${escapeHtml(m.title)}</div>
+              <div class="item-desc">${escapeHtml(m.desc || '')}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-outline btn-sm" data-edit="memories" data-id="${escapeHtml(m.id)}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del="memories" data-id="${escapeHtml(m.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderCrafts() {
+        const q = (document.getElementById('searchCrafts').value || '').toLowerCase();
+        const cat = document.getElementById('filterCraftCat').value;
+        const list = (state.crafts || []).filter(c => {
+          if (cat !== 'all' && c.cat !== cat) return false;
+          const hay = `${c.title} ${c.cat} ${c.desc}`.toLowerCase();
+          return !q || hay.includes(q);
+        });
+        const wrap = document.getElementById('listCrafts');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map(c => `
+          <div class="item-row">
+            <div class="item-body">
+              <div class="item-meta"><span class="tag">${escapeHtml(c.cat)}</span></div>
+              <div class="item-title">${escapeHtml(c.title)}</div>
+              <div class="item-desc">${escapeHtml(c.desc || '')}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-outline btn-sm" data-edit="crafts" data-id="${escapeHtml(c.id)}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del="crafts" data-id="${escapeHtml(c.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderIdeas() {
+        const q = (document.getElementById('searchIdeas').value || '').toLowerCase();
+        const list = (state.ideas || []).filter(i => {
+          const hay = `${i.title} ${i.place} ${i.before} ${i.after}`.toLowerCase();
+          return !q || hay.includes(q);
+        });
+        const wrap = document.getElementById('listIdeas');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-state">Идей пока нет.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map(i => `
+          <div class="item-row">
+            <div class="item-body">
+              <div class="item-meta">
+                <span class="tag gold">Голосов: ${Number(i.votes) || 0}</span>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(i.place || '')}</span>
+              </div>
+              <div class="item-title">${escapeHtml(i.title)}</div>
+              <div class="item-desc"><strong>Станет:</strong> ${escapeHtml(i.after || '')}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-outline btn-sm" data-edit="ideas" data-id="${escapeHtml(i.id)}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del="ideas" data-id="${escapeHtml(i.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderDialogues() {
+        const q = (document.getElementById('searchDialogues').value || '').toLowerCase();
+        const tag = document.getElementById('filterDialogueTag').value;
+        const list = (state.dialogues || []).filter(d => {
+          if (tag !== 'all' && d.tag !== tag) return false;
+          const hay = `${d.title} ${d.tag} ${d.group} ${d.author} ${d.desc}`.toLowerCase();
+          return !q || hay.includes(q);
+        });
+        const wrap = document.getElementById('listDialogues');
+        if (!list.length) {
+          wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map(d => `
+          <div class="item-row">
+            ${d.img ? `<img class="item-thumb" src="${escapeHtml(d.img)}" alt="" />` : ''}
+            <div class="item-body">
+              <div class="item-meta">
+                <span class="tag">${escapeHtml(d.tag || 'Запись')}</span>
+                <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(d.group || '')}</span>
+              </div>
+              <div class="item-title">${escapeHtml(d.title)}</div>
+              <div class="item-desc">${escapeHtml(d.desc || '')}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-outline btn-sm" data-edit="dialogues" data-id="${escapeHtml(d.id)}">Изменить</button>
+              <button class="btn btn-danger btn-sm" data-del="dialogues" data-id="${escapeHtml(d.id)}">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderUsers() {
+        const q = (document.getElementById('searchUsers').value || '').toLowerCase();
+        const list = (state.users || []).filter(u => {
+          const hay = `${u.name || u.fio || ''} ${u.phone || ''}`.toLowerCase();
+          return !q || hay.includes(q);
+        });
+        const tbody = document.getElementById('tableUsers');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((u, idx) => `
+          <tr>
+            <td>${escapeHtml(u.name || u.fio || '—')}</td>
+            <td>${escapeHtml(u.phone || '—')}</td>
+            <td>${escapeHtml(u.dob || u.birthDate || '—')}</td>
+            <td><button class="btn btn-danger btn-sm" data-del-user="${idx}">Удалить</button></td>
+          </tr>
+        `).join('');
+      }
+
+      // ---------- Modal CRUD ----------
+      function openEditModal(type, id = null) {
+        editingCtx = { type, id };
+        const arr = state[type] || [];
+        const existing = id ? arr.find(x => x.id === id) : null;
+        const fieldsWrap = document.getElementById('modalFields');
+        const titleEl = document.getElementById('modalTitle');
+
+        if (type === 'memories') {
+          titleEl.textContent = existing ? 'Редактировать метку памяти' : 'Новая метка памяти';
+          fieldsWrap.innerHTML = `
+            <div class="form-grid">
+              <div class="form-group full"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
+              <div class="form-group"><label>Эпоха</label>
+                <select name="era">
+                  <option value="past" ${existing?.era === 'past' ? 'selected' : ''}>Козлов (Прошлое)</option>
+                  <option value="present" ${existing?.era === 'present' ? 'selected' : ''}>Мичуринск (2026)</option>
+                  <option value="future" ${existing?.era === 'future' ? 'selected' : ''}>Видение (2035–2045)</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Год / период</label><input type="text" name="year" value="${escapeHtml(existing?.year || '2026 г.')}" /></div>
+              <div class="form-group"><label>Широта (lat)</label><input type="number" step="any" name="lat" required value="${escapeHtml(existing?.lat ?? 52.8976)}" /></div>
+              <div class="form-group"><label>Долгота (lng)</label><input type="number" step="any" name="lng" required value="${escapeHtml(existing?.lng ?? 40.4898)}" /></div>
+              <div class="form-group full"><label>Автор / источник</label><input type="text" name="author" value="${escapeHtml(existing?.author || '')}" /></div>
+              <div class="form-group full"><label>Описание</label><textarea name="desc" rows="3">${escapeHtml(existing?.desc || '')}</textarea></div>
+              <div class="form-group full"><label>URL изображения (или оставьте пустым)</label><input type="text" name="img" value="${escapeHtml(existing?.img || '')}" placeholder="https://..." /></div>
+            </div>`;
+        } else if (type === 'crafts') {
+          titleEl.textContent = existing ? 'Редактировать ремесло' : 'Новая запись «Ремёсла и смыслы»';
+          const cats = ['Ремёсла', 'Рецепты и традиции', 'Наука и агроинженерия', 'Экология'];
+          fieldsWrap.innerHTML = `
+            <div class="form-group"><label>Категория</label>
+              <select name="cat">${cats.map(c => `<option value="${c}" ${existing?.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+            </div>
+            <div class="form-group"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
+            <div class="form-group"><label>Описание</label><textarea name="desc" rows="4" required>${escapeHtml(existing?.desc || '')}</textarea></div>`;
+        } else if (type === 'ideas') {
+          titleEl.textContent = existing ? 'Редактировать идею' : 'Новая идея будущего';
+          fieldsWrap.innerHTML = `
+            <div class="form-grid">
+              <div class="form-group full"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
+              <div class="form-group"><label>Место</label><input type="text" name="place" value="${escapeHtml(existing?.place || '')}" /></div>
+              <div class="form-group"><label>Голосов</label><input type="number" min="0" name="votes" value="${escapeHtml(existing?.votes ?? 0)}" /></div>
+              <div class="form-group full"><label>Было</label><textarea name="before" rows="2">${escapeHtml(existing?.before || '')}</textarea></div>
+              <div class="form-group full"><label>Станет</label><textarea name="after" rows="2">${escapeHtml(existing?.after || '')}</textarea></div>
+            </div>`;
+        } else if (type === 'dialogues') {
+          titleEl.textContent = existing ? 'Редактировать запись диалога' : 'Новая запись «Диалог поколений»';
+          const tags = ['Оцифровка', 'Наставничество', 'Сценарий 2036', 'Рукопись', 'Воспоминание'];
+          fieldsWrap.innerHTML = `
+            <div class="form-grid">
+              <div class="form-group"><label>Метка</label>
+                <select name="tag">${tags.map(t => `<option value="${t}" ${existing?.tag === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+              </div>
+              <div class="form-group"><label>Группа / участники</label><input type="text" name="group" value="${escapeHtml(existing?.group || '')}" /></div>
+              <div class="form-group full"><label>Заголовок</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
+              <div class="form-group full"><label>Автор</label><input type="text" name="author" value="${escapeHtml(existing?.author || '')}" /></div>
+              <div class="form-group full"><label>Текст</label><textarea name="desc" rows="3" required>${escapeHtml(existing?.desc || '')}</textarea></div>
+              <div class="form-group full"><label>URL изображения (необязательно)</label><input type="text" name="img" value="${escapeHtml(existing?.img || '')}" /></div>
+            </div>`;
+        }
+        document.getElementById('editModalBackdrop').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('editModalBackdrop').classList.add('hidden');
+        editingCtx = null;
+      }
+
+      // ---------- Events ----------
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `kozlov-michurinsk-db-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Резервная копия JSON скачана');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.section));
+      });
+
+      document.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(btn.dataset.add));
+      });
+      document.querySelectorAll('[data-quick-add]').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(btn.dataset.quickAdd));
+      });
+
+      document.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit]');
+        if (editBtn) {
+          openEditModal(editBtn.dataset.edit, editBtn.dataset.id);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          const { del: type, id } = delBtn.dataset;
+          if (confirm('Удалить эту запись из базы данных?')) {
+            state[type] = (state[type] || []).filter(x => x.id !== id);
+            saveState();
+            showToast('Запись удалена');
+          }
+          return;
+        }
+        const delUser = e.target.closest('[data-del-user]');
+        if (delUser) {
+          const idx = Number(delUser.dataset.delUser);
+          if (confirm('Удалить пользователя?')) {
+            state.users.splice(idx, 1);
+            saveState();
+            showToast('Пользователь удалён');
+          }
+        }
+      });
+
+      document.getElementById('editForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!editingCtx) return;
+        const fd = new FormData(e.target);
+        const obj = Object.fromEntries(fd.entries());
+        if (editingCtx.type === 'memories') {
+          obj.lat = parseFloat(obj.lat) || 52.8976;
+          obj.lng = parseFloat(obj.lng) || 40.4898;
+        }
+        if (editingCtx.type === 'ideas') {
+          obj.votes = Math.max(0, parseInt(obj.votes, 10) || 0);
+        }
+        const arr = state[editingCtx.type] || [];
+        if (editingCtx.id) {
+          const idx = arr.findIndex(x => x.id === editingCtx.id);
+          if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], obj);
+        } else {
+          const prefix = editingCtx.type[0];
+          obj.id = prefix + Date.now();
+          arr.unshift(obj);
+        }
+        state[editingCtx.type] = arr;
+        saveState();
+        closeModal();
+        showToast('Сохранено');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      document.getElementById('editModalBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'editModalBackdrop') closeModal();
+      });
+
+      ['searchMemories', 'filterEra'].forEach(id => document.getElementById(id).addEventListener('input', renderMemories));
+      ['searchCrafts', 'filterCraftCat'].forEach(id => document.getElementById(id).addEventListener('input', renderCrafts));
+      document.getElementById('searchIdeas').addEventListener('input', renderIdeas);
+      ['searchDialogues', 'filterDialogueTag'].forEach(id => document.getElementById(id).addEventListener('input', renderDialogues));
+      document.getElementById('searchUsers').addEventListener('input', renderUsers);
+
+      document.getElementById('quickExportBtn').addEventListener('click', exportJson);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+      document.getElementById('quickCloudPushBtn').addEventListener('click', () => pushToCloud(false));
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), parsed);
+            saveState();
+            showToast('База импортирована из JSON');
+            logSync(`Импортирован файл ${file.name}`);
+          } catch (err) {
+            showToast('Ошибка чтения JSON файла');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('clearDbBtn').addEventListener('click', () => {
+        if (confirm('Очистить локальную базу данных в этом браузере? Перед этим лучше скачать JSON-копию.')) {
+          state = JSON.parse(JSON.stringify(EMPTY_DATA));
+          saveState(true);
+          showToast('Локальная база очищена');
+        }
+      });
+
+      document.getElementById('saveCloudCfgBtn').addEventListener('click', () => {
+        cloudCfg = {
+          url: document.getElementById('sbUrl').value.trim(),
+          key: document.getElementById('sbKey').value.trim(),
+          table: document.getElementById('sbTable').value.trim() || 'archive_store',
+          rowId: document.getElementById('sbRowId').value.trim() || 'main',
+          autoSync: document.getElementById('sbAutoSync').checked
+        };
+        saveCloudCfg();
+        showToast('Настройки Supabase сохранены');
+        logSync('Настройки подключения сохранены.');
+      });
+      document.getElementById('testCloudBtn').addEventListener('click', testCloudConnection);
+      document.getElementById('pushCloudBtn').addEventListener('click', () => pushToCloud(false));
+      document.getElementById('pullCloudBtn').addEventListener('click', pullFromCloud);
+
+      document.getElementById('copySqlBtn').addEventListener('click', async () => {
+        const sql = document.getElementById('sqlSnippet').textContent;
+        try {
+          await navigator.clipboard.writeText(sql);
+          showToast('SQL скопирован');
+        } catch (e) {
+          showToast('Выделите и скопируйте SQL вручную');
+        }
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('km_admin_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+      if (localStorage.getItem('km_admin_theme') === 'dark') {
+        document.body.classList.add('dark');
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginPassword').value = '';
+      });
+
+      initAuth();
+    })();
+  </script>
+</body>
+</html>
