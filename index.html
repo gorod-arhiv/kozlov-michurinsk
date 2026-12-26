@@ -1402,19 +1402,6 @@
         </form>
       </div>
     </section>
-
-    <!-- Backup Bar -->
-    <div class="backup-bar">
-      <span>Локальные данные сохраняются в браузере (<code>localStorage</code>). Доступен перенос через JSON.</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-outline" id="exportBtn">Экспорт JSON</button>
-        <label class="btn btn-outline" style="cursor:pointer;">
-          Импорт JSON
-          <input type="file" id="importInput" accept=".json,application/json" style="display:none;" />
-        </label>
-        <button class="btn btn-outline" id="resetDemoBtn">Сбросить к примеру</button>
-      </div>
-    </div>
   </main>
 
   <footer class="footer" data-sc="footerText">
@@ -2632,7 +2619,7 @@
         });
 
         // Backup
-        document.getElementById('exportBtn').addEventListener('click', () => {
+        document.getElementById('exportBtn')?.addEventListener('click', () => {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
@@ -2641,7 +2628,7 @@
           URL.revokeObjectURL(a.href);
         });
 
-        document.getElementById('importInput').addEventListener('change', (e) => {
+        document.getElementById('importInput')?.addEventListener('change', (e) => {
           const file = e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
@@ -2659,7 +2646,7 @@
           reader.readAsText(file);
         });
 
-        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        document.getElementById('resetDemoBtn')?.addEventListener('click', () => {
           state = JSON.parse(JSON.stringify(DEFAULT_DATA));
           saveState();
           renderAll();
