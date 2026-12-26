@@ -1423,18 +1423,22 @@
 
   <!-- Auth / Profile Modal -->
   <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-card">
+    <div class="modal-card" style="max-height:90vh; overflow-y:auto;">
       <button class="modal-close" id="authCloseBtn" type="button" aria-label="Закрыть">×</button>
 
       <!-- Registration View -->
       <div id="authRegisterView">
         <h3 id="authModalTitle" style="font-family:var(--font-serif); font-size:1.3rem; margin-bottom:4px;">Регистрация личного кабинета</h3>
-        <p class="auth-hint" style="margin-bottom:14px;">Чтобы голосовать в конструкторе будущего, укажите ФИО, телефон и дату рождения.</p>
+        <p class="auth-hint" style="margin-bottom:14px;">Укажите данные и придумайте пароль. На ваш Email придёт 6-значный код подтверждения.</p>
         <form id="registerForm">
           <div class="form-grid" style="grid-template-columns:1fr;">
             <div class="form-group">
               <label class="label" for="regFio">ФИО *</label>
               <input class="input" id="regFio" required placeholder="Иванов Иван Иванович" />
+            </div>
+            <div class="form-group">
+              <label class="label" for="regEmail">Email (для кода подтверждения) *</label>
+              <input class="input" id="regEmail" type="email" required placeholder="name@mail.ru" />
             </div>
             <div class="form-group">
               <label class="label" for="regPhone">Номер телефона *</label>
@@ -1444,8 +1448,20 @@
               <label class="label" for="regBirth">Дата рождения *</label>
               <input class="input" id="regBirth" type="date" required />
             </div>
+            <div class="form-group">
+              <label class="label" for="regPass">Придумайте пароль *</label>
+              <input class="input" id="regPass" type="password" minlength="6" required placeholder="Минимум 6 символов" />
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Зарегистрироваться</button>
+          <div id="regCodeStep" class="hidden" style="margin-bottom:12px; padding:12px; border-radius:12px; background:var(--accent-soft);">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="label" for="regOtpCode">Код из письма (6 цифр)</label>
+              <input class="input" id="regOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+            </div>
+            <button type="button" class="btn btn-primary" id="regVerifyOtpBtn" style="width:100%;">Подтвердить код и войти</button>
+          </div>
+          <button type="submit" class="btn btn-primary" id="regSubmitBtn" style="width:100%;">Отправить код и зарегистрироваться</button>
+          <div id="regMsg" class="auth-hint" style="margin-top:8px;"></div>
         </form>
         <div class="auth-divider">
           <span class="auth-hint">Уже есть аккаунт?</span>
@@ -1456,19 +1472,28 @@
       <!-- Login View -->
       <div id="authLoginView" class="hidden">
         <h3 style="font-family:var(--font-serif); font-size:1.3rem; margin-bottom:4px;">Вход в аккаунт</h3>
-        <p class="auth-hint" style="margin-bottom:14px;">Введите номер телефона и ФИО, указанные при регистрации.</p>
+        <p class="auth-hint" style="margin-bottom:14px;">Войдите по Email и паролю (или запросите одноразовый код).</p>
         <form id="loginForm">
           <div class="form-grid" style="grid-template-columns:1fr;">
             <div class="form-group">
-              <label class="label" for="loginPhone">Номер телефона *</label>
-              <input class="input" id="loginPhone" type="tel" required placeholder="+7 (999) 123-45-67" />
+              <label class="label" for="loginEmail">Email или телефон *</label>
+              <input class="input" id="loginEmail" type="text" required placeholder="name@mail.ru или +7..." />
             </div>
             <div class="form-group">
-              <label class="label" for="loginFio">ФИО *</label>
-              <input class="input" id="loginFio" required placeholder="Иванов Иван Иванович" />
+              <label class="label" for="loginPass">Пароль</label>
+              <input class="input" id="loginPass" type="password" placeholder="Ваш пароль" />
             </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Войти</button>
+          <div id="loginCodeStep" class="hidden" style="margin-bottom:12px; padding:12px; border-radius:12px; background:var(--accent-soft);">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="label" for="loginOtpCode">Код из письма (6 цифр)</label>
+              <input class="input" id="loginOtpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+            </div>
+            <button type="button" class="btn btn-primary" id="loginVerifyOtpBtn" style="width:100%;">Войти по коду</button>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:8px;">Войти по паролю</button>
+          <button type="button" class="btn btn-outline" id="sendLoginOtpBtn" style="width:100%;">Отправить одноразовый код на Email</button>
+          <div id="loginMsg" class="auth-hint" style="margin-top:8px;"></div>
         </form>
         <div class="auth-divider">
           <span class="auth-hint">Нет аккаунта?</span>
@@ -1479,11 +1504,42 @@
       <!-- Profile View -->
       <div id="authProfileView" class="hidden">
         <h3 style="font-family:var(--font-serif); font-size:1.3rem; margin-bottom:10px;">Личный кабинет</h3>
-        <div class="ba-box" style="margin-bottom:14px;">
+        <div class="ba-box" style="margin-bottom:12px;">
           <div><strong>ФИО:</strong> <span id="profFio"></span></div>
+          <div><strong>Email:</strong> <span id="profEmail">—</span></div>
           <div><strong>Телефон:</strong> <span id="profPhone"></span></div>
           <div><strong>Дата рождения:</strong> <span id="profBirth"></span></div>
         </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:14px;">
+          <div class="ba-box" style="text-align:center; padding:10px;">
+            <div id="profStatVotes" style="font-family:var(--font-serif); font-size:1.45rem; font-weight:700; color:var(--accent);">0</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted);">Голосов отдано</div>
+          </div>
+          <div class="ba-box" style="text-align:center; padding:10px;">
+            <div id="profStatIdeas" style="font-family:var(--font-serif); font-size:1.45rem; font-weight:700; color:var(--accent);">0</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted);">Моих идей</div>
+          </div>
+          <div class="ba-box" style="text-align:center; padding:10px;">
+            <div id="profStatMemories" style="font-family:var(--font-serif); font-size:1.45rem; font-weight:700; color:var(--accent);">0</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted);">Меток памяти</div>
+          </div>
+          <div class="ba-box" style="text-align:center; padding:10px;">
+            <div id="profStatOther" style="font-family:var(--font-serif); font-size:1.45rem; font-weight:700; color:var(--accent);">0</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted);">Ремёсел и диалогов</div>
+          </div>
+        </div>
+
+        <div id="profMyItems" style="margin-bottom:14px; font-size:0.84rem;"></div>
+
+        <form id="profPassForm" style="margin-bottom:14px; padding:12px; border-radius:12px; border:1px solid var(--border);">
+          <div style="font-weight:600; font-size:0.9rem; margin-bottom:8px;">Установить / сменить пароль</div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <input class="input" id="profNewPass" type="password" minlength="6" required placeholder="Новый пароль (от 6 символов)" />
+          </div>
+          <button type="submit" class="btn btn-outline" style="width:100%;">Сохранить новый пароль</button>
+        </form>
+
         <button type="button" class="btn btn-outline" id="profileLogoutBtn" style="width:100%;">Выйти из аккаунта</button>
       </div>
     </div>
@@ -1815,6 +1871,90 @@
         }
       }
 
+      function getUserKey(u) {
+        if (!u) return '';
+        return (u.email || normalizePhone(u.phone) || '').toLowerCase();
+      }
+
+      async function hashPass(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(String(str));
+          const digest = await crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return 'fnv_' + (h >>> 0).toString(16);
+      }
+
+      async function sbSendEmailOtp(email) {
+        const res = await fetch(`${SB_URL}/auth/v1/otp`, {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, create_user: true })
+        });
+        if (!res.ok) throw new Error((await res.text()) || ('HTTP ' + res.status));
+      }
+
+      async function sbVerifyEmailOtp(email, token) {
+        const res = await fetch(`${SB_URL}/auth/v1/verify`, {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, token, type: 'email' })
+        });
+        if (!res.ok) throw new Error((await res.text()) || ('HTTP ' + res.status));
+        return await res.json();
+      }
+
+      async function sbSignInPassword(email, password) {
+        const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        if (!res.ok) throw new Error((await res.text()) || ('HTTP ' + res.status));
+        return await res.json();
+      }
+
+      async function sbUpdatePassword(accessToken, password) {
+        const res = await fetch(`${SB_URL}/auth/v1/user`, {
+          method: 'PUT',
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        if (!res.ok) throw new Error((await res.text()) || ('HTTP ' + res.status));
+      }
+
+      function renderProfileStats(user) {
+        const key = getUserKey(user);
+        const voteList = (state.userVotes && state.userVotes[normalizePhone(user.phone)]) || [];
+        const myIdeas = (state.ideas || []).filter(i => i.createdBy && i.createdBy === key);
+        const myMems = (state.memories || []).filter(m => m.createdBy && m.createdBy === key);
+        const myCrafts = (state.crafts || []).filter(c => c.createdBy && c.createdBy === key);
+        const myDlgs = (state.dialogues || []).filter(d => d.createdBy && d.createdBy === key);
+
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('profStatVotes', voteList.length);
+        setTxt('profStatIdeas', myIdeas.length);
+        setTxt('profStatMemories', myMems.length);
+        setTxt('profStatOther', myCrafts.length + myDlgs.length);
+
+        const listEl = document.getElementById('profMyItems');
+        if (!listEl) return;
+        const recent = [
+          ...myIdeas.map(x => ({ kind: 'Идея', title: x.title })),
+          ...myMems.map(x => ({ kind: 'Память', title: x.title })),
+          ...myCrafts.map(x => ({ kind: 'Ремесло', title: x.title })),
+          ...myDlgs.map(x => ({ kind: 'Диалог', title: x.title }))
+        ].slice(0, 5);
+        if (!recent.length) {
+          listEl.innerHTML = '<div style="color:var(--ink-muted); font-size:0.82rem;">Вы пока не добавляли свои записи или предложения.</div>';
+        } else {
+          listEl.innerHTML = '<div style="font-weight:600; margin-bottom:4px;">Ваши последние публикации:</div>' +
+            recent.map(r => `<div style="padding:4px 0; border-bottom:1px solid var(--border);"><span style="color:var(--accent); font-weight:600;">${escapeHtml(r.kind)}:</span> ${escapeHtml(r.title)}</div>`).join('');
+        }
+      }
+
       function openAuthModal(mode) {
         document.getElementById('accountMenu').classList.remove('open');
         document.getElementById('authModal').classList.remove('hidden');
@@ -1824,9 +1964,11 @@
         if (mode === 'profile') {
           const user = getCurrentUser();
           if (user) {
-            document.getElementById('profFio').textContent = user.fio;
-            document.getElementById('profPhone').textContent = user.phone;
-            document.getElementById('profBirth').textContent = user.birth;
+            document.getElementById('profFio').textContent = user.fio || '—';
+            const em = document.getElementById('profEmail'); if (em) em.textContent = user.email || '—';
+            document.getElementById('profPhone').textContent = user.phone || '—';
+            document.getElementById('profBirth').textContent = user.birth || '—';
+            renderProfileStats(user);
           }
         }
       }
@@ -2093,44 +2235,162 @@
           showToast('Вы вышли из аккаунта');
         });
 
-        document.getElementById('registerForm').addEventListener('submit', (e) => {
+        let _pendingReg = null;
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const fio = document.getElementById('regFio').value.trim();
+          const email = document.getElementById('regEmail').value.trim().toLowerCase();
           const phone = document.getElementById('regPhone').value.trim();
           const birth = document.getElementById('regBirth').value;
-          if (!fio || !phone || !birth) return;
-          const norm = normalizePhone(phone);
-          const existingIdx = state.users.findIndex(u => normalizePhone(u.phone) === norm);
-          const userObj = { fio, phone, birth };
-          if (existingIdx >= 0) state.users[existingIdx] = userObj;
-          else state.users.push(userObj);
-          state.currentUserPhone = phone;
-          saveState();
-          renderAccountUI();
-          renderIdeas();
-          const voteAfter = pendingVoteIdeaId;
-          closeAuthModal();
-          showToast('Личный кабинет создан');
-          if (voteAfter) applyVote(voteAfter);
+          const pass = document.getElementById('regPass').value;
+          const msg = document.getElementById('regMsg');
+          if (!fio || !email || !phone || !birth || pass.length < 6) return;
+
+          _pendingReg = { fio, email, phone, birth, passHash: await hashPass(pass), rawPass: pass };
+          msg.textContent = 'Отправляем код подтверждения на ' + email + '...';
+          try {
+            await sbSendEmailOtp(email);
+            document.getElementById('regCodeStep').classList.remove('hidden');
+            msg.textContent = 'Код отправлен! Проверьте почту (и папку «Спам»).';
+            showToast('Код отправлен на Email');
+          } catch (err) {
+            // Save local account with password if Supabase email template/limit isn't ready
+            msg.textContent = 'Не удалось отправить письмо (' + (err.message || '').slice(0, 80) + '). Аккаунт сохранён по паролю.';
+            const norm = normalizePhone(phone);
+            const idx = state.users.findIndex(u => normalizePhone(u.phone) === norm || (u.email && u.email.toLowerCase() === email));
+            const uObj = { fio, email, phone, birth, passHash: _pendingReg.passHash };
+            if (idx >= 0) state.users[idx] = Object.assign({}, state.users[idx], uObj);
+            else state.users.push(uObj);
+            state.currentUserPhone = phone;
+            saveState();
+            renderAccountUI();
+            renderIdeas();
+            showToast('Аккаунт создан (вход по паролю)');
+          }
         });
 
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
+        document.getElementById('regVerifyOtpBtn').addEventListener('click', async () => {
+          if (!_pendingReg) return;
+          const code = document.getElementById('regOtpCode').value.trim();
+          const msg = document.getElementById('regMsg');
+          if (code.length < 4) { msg.textContent = 'Введите код из письма.'; return; }
+          try {
+            const authRes = await sbVerifyEmailOtp(_pendingReg.email, code);
+            if (authRes && authRes.access_token) {
+              localStorage.setItem('km_sb_access_token', authRes.access_token);
+              try { await sbUpdatePassword(authRes.access_token, _pendingReg.rawPass); } catch (e) {}
+            }
+            const norm = normalizePhone(_pendingReg.phone);
+            const idx = state.users.findIndex(u => normalizePhone(u.phone) === norm || (u.email && u.email.toLowerCase() === _pendingReg.email));
+            const uObj = { fio: _pendingReg.fio, email: _pendingReg.email, phone: _pendingReg.phone, birth: _pendingReg.birth, passHash: _pendingReg.passHash, verified: true };
+            if (idx >= 0) state.users[idx] = Object.assign({}, state.users[idx], uObj);
+            else state.users.push(uObj);
+            state.currentUserPhone = _pendingReg.phone;
+            saveState();
+            renderAccountUI();
+            renderIdeas();
+            openAuthModal('profile');
+            showToast('Email подтверждён, добро пожаловать!');
+          } catch (err) {
+            msg.textContent = 'Неверный или истёкший код.';
+          }
+        });
+
+        document.getElementById('sendLoginOtpBtn').addEventListener('click', async () => {
+          const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+          const msg = document.getElementById('loginMsg');
+          if (!email || !email.includes('@')) { msg.textContent = 'Укажите ваш Email для отправки кода.'; return; }
+          try {
+            await sbSendEmailOtp(email);
+            document.getElementById('loginCodeStep').classList.remove('hidden');
+            msg.textContent = 'Одноразовый код отправлен на ' + email;
+            showToast('Код отправлен на Email');
+          } catch (err) {
+            msg.textContent = 'Ошибка отправки кода: ' + (err.message || '').slice(0, 90);
+          }
+        });
+
+        document.getElementById('loginVerifyOtpBtn').addEventListener('click', async () => {
+          const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+          const code = document.getElementById('loginOtpCode').value.trim();
+          const msg = document.getElementById('loginMsg');
+          try {
+            const authRes = await sbVerifyEmailOtp(email, code);
+            if (authRes && authRes.access_token) localStorage.setItem('km_sb_access_token', authRes.access_token);
+            let found = state.users.find(u => u.email && u.email.toLowerCase() === email);
+            if (!found) {
+              found = { fio: email.split('@')[0], email, phone: email, birth: '', verified: true };
+              state.users.push(found);
+            }
+            state.currentUserPhone = found.phone;
+            saveState();
+            renderAccountUI();
+            renderIdeas();
+            openAuthModal('profile');
+            showToast('Вы вошли по коду');
+          } catch (err) {
+            msg.textContent = 'Неверный код из письма.';
+          }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const phone = document.getElementById('loginPhone').value.trim();
-          const fio = document.getElementById('loginFio').value.trim().toLowerCase();
-          const found = state.users.find(u => normalizePhone(u.phone) === normalizePhone(phone) && u.fio.trim().toLowerCase() === fio);
+          const loginId = document.getElementById('loginEmail').value.trim().toLowerCase();
+          const pass = document.getElementById('loginPass').value;
+          const msg = document.getElementById('loginMsg');
+          if (!loginId || !pass) { msg.textContent = 'Введите Email (или телефон) и пароль.'; return; }
+          const pHash = await hashPass(pass);
+          // 1. Try Supabase password login if email
+          if (loginId.includes('@')) {
+            try {
+              const authRes = await sbSignInPassword(loginId, pass);
+              if (authRes && authRes.access_token) localStorage.setItem('km_sb_access_token', authRes.access_token);
+              let found = state.users.find(u => u.email && u.email.toLowerCase() === loginId);
+              if (!found) {
+                found = { fio: loginId.split('@')[0], email: loginId, phone: loginId, birth: '', passHash: pHash };
+                state.users.push(found);
+              }
+              state.currentUserPhone = found.phone;
+              saveState();
+              renderAccountUI();
+              renderIdeas();
+              closeAuthModal();
+              showToast('С возвращением, ' + found.fio + '!');
+              return;
+            } catch (err) {}
+          }
+          // 2. Local fallback match
+          const norm = normalizePhone(loginId);
+          const found = state.users.find(u =>
+            ((u.email && u.email.toLowerCase() === loginId) || (norm && normalizePhone(u.phone) === norm)) &&
+            (!u.passHash || u.passHash === pHash)
+          );
           if (!found) {
-            showToast('Аккаунт не найден. Проверьте телефон и ФИО');
+            msg.textContent = 'Неверный логин или пароль. Можно войти по коду на Email.';
             return;
           }
+          if (!found.passHash) found.passHash = pHash;
           state.currentUserPhone = found.phone;
           saveState();
           renderAccountUI();
           renderIdeas();
-          const voteAfter = pendingVoteIdeaId;
           closeAuthModal();
-          showToast('Вход выполнен');
-          if (voteAfter) applyVote(voteAfter);
+          showToast('С возвращением, ' + found.fio + '!');
+        });
+
+        document.getElementById('profPassForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const user = getCurrentUser();
+          const newPass = document.getElementById('profNewPass').value;
+          if (!user || newPass.length < 6) return;
+          user.passHash = await hashPass(newPass);
+          const token = localStorage.getItem('km_sb_access_token');
+          if (token) {
+            try { await sbUpdatePassword(token, newPass); } catch (err) {}
+          }
+          saveState();
+          document.getElementById('profNewPass').value = '';
+          showToast('Пароль сохранён');
         });
 
         // Era switcher
@@ -2354,8 +2614,10 @@
         // Idea form
         document.getElementById('ideaForm').addEventListener('submit', (e) => {
           e.preventDefault();
+          const _owner = getCurrentUser();
           state.ideas.unshift({
             id: 'i' + Date.now(),
+            createdBy: _owner ? getUserKey(_owner) : '',
             title: document.getElementById('ideaTitle').value.trim(),
             place: document.getElementById('ideaPlace').value.trim(),
             before: document.getElementById('ideaBefore').value.trim(),
