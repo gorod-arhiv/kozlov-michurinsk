@@ -546,6 +546,23 @@
       .modal-foot { flex-direction: column-reverse; }
       .modal-foot .btn { width: 100%; }
     }
+
+    .status-badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.75rem; font-weight:600; white-space:nowrap; }
+    .status-active { background:rgba(22,163,74,0.14); color:#15803d; }
+    .status-frozen { background:rgba(217,119,6,0.16); color:#b45309; }
+    .status-banned { background:rgba(220,38,38,0.15); color:#b91c1c; }
+    .btn-warn { background:rgba(217,119,6,0.14); color:#b45309; border:1px solid rgba(217,119,6,0.35); }
+
+    .ustats-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:14px 0 18px; }
+    .ustats-kpi { background:rgba(0,0,0,0.03); border:1px solid var(--border); border-radius:12px; padding:12px 10px; text-align:center; }
+    .ustats-kpi-num { font-size:1.35rem; font-weight:700; color:var(--accent); line-height:1.1; }
+    .ustats-kpi-lbl { font-size:0.75rem; color:var(--ink-muted); margin-top:4px; }
+    .ustats-section { margin-bottom:14px; }
+    .ustats-section h4 { font-size:0.9rem; margin-bottom:6px; color:var(--ink); }
+    .ustats-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+    .ustats-item { padding:8px 10px; border-radius:10px; border:1px solid var(--border); font-size:0.84rem; display:flex; justify-content:space-between; gap:10px; align-items:center; }
+    .ustats-meta { font-size:0.76rem; color:var(--ink-muted); white-space:nowrap; }
+    @media (max-width: 600px) { .ustats-grid { grid-template-columns:repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -725,6 +742,22 @@
             </div>
           </div>
 
+          <div class="card">
+            <h3>Правила сообщества, соглашение и фильтр мата</h3>
+            <div class="form-group">
+              <label>Правила сообщества (показываются на сайте и при регистрации)</label>
+              <textarea data-sc-field="communityRules" rows="8"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Соглашение об обработке персональных данных (152-ФЗ)</label>
+              <textarea data-sc-field="privacyPolicy" rows="10"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Дополнительные запрещённые слова (через запятую, к встроенному фильтру мата)</label>
+              <textarea data-sc-field="bannedWords" rows="2" placeholder="например: слово1, слово2"></textarea>
+            </div>
+          </div>
+
           <div class="sticky-save-bar">
             <span style="font-size:0.84rem; color:var(--ink-muted);">Изменения сразу уйдут в Supabase и обновят сайт.</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -816,6 +849,7 @@
                   <th>Email</th>
                   <th>Телефон</th>
                   <th>Дата рождения</th>
+                  <th>Статус</th>
                   <th>Действия</th>
                 </tr>
               </thead>
@@ -975,7 +1009,10 @@
         stage3Time: 'Этап 3 · 2–5 лет',
         stage3Title: 'Общая сеть по стране',
         stage3Desc: 'Объединение местных архивов малых городов в единую карту традиций и проектов, ежегодные форумы авторов инициатив.',
-        footerText: 'Проект «Города-архивы» · г. Козлов (нынешний Мичуринск) · Автор концепции: Сухарев В. М., МичГАУ · 2026–2045'
+        footerText: 'Проект «Города-архивы» · г. Козлов (нынешний Мичуринск) · Автор концепции: Сухарев В. М., МичГАУ · 2026–2045',
+        communityRules: "1. Уважение к участникам\nОбщайтесь корректно и доброжелательно. Оскорбления, травля, угрозы, дискриминация и переход на личности запрещены.\n\n2. Запрет нецензурной лексики и спама\nНа платформе запрещены матерные слова (в том числе завуалированные), реклама, флуд и публикации не по теме города Козлова — Мичуринска.\n\n3. Достоверность и бережное отношение к памяти\nПубликуйте реальные истории, семейные воспоминания, рецепты и предложения по развитию города. Не выкладывайте заведомо ложную информацию и чужие материалы без указания источника или разрешения.\n\n4. Безопасность и фотографии\nЗапрещено загружать материалы, нарушающие законодательство РФ, сцены насилия, порнографию, а также личные данные других людей (телефоны, адреса, документы) без их согласия.\n\n5. Модерация и санкции\nЗа нарушение правил администрация платформы вправе:\n— удалить публикацию без предупреждения;\n— временно заморозить аккаунт (на 1, 3, 7 или 30 дней — без возможности добавлять записи и голосовать);\n— заблокировать аккаунт навсегда при грубых или повторных нарушениях.",
+        privacyPolicy: "Настоящее Соглашение описывает порядок обработки персональных данных пользователей веб-платформы «Города-архивы: Козлов — Мичуринск (2026–2045)» (далее — Платформа) в соответствии с Федеральным законом РФ от 27.07.2006 № 152-ФЗ «О персональных данных».\n\n1. Какие данные собираются\nПри регистрации и использовании Платформы пользователь добровольно предоставляет:\n— фамилию, имя, отчество (ФИО);\n— адрес электронной почты (Email);\n— номер телефона;\n— дату рождения;\n— публикуемые пользователем тексты, фотографии и отметки на карте.\n\n2. Цели обработки персональных данных\n— создание и обслуживание личного кабинета пользователя;\n— авторизация и подтверждение Email (через сервис Supabase Auth);\n— учёт голосов в разделе «Конструктор будущего» и указание авторства публикаций;\n— модерация контента, обеспечение безопасности и соблюдение Правил сообщества;\n— обратная связь с пользователем по вопросам работы Платформы.\n\n3. Условия хранения и передачи данных\nДанные хранятся в защищённой базе данных с применением технических мер защиты. Платформа не продаёт и не передаёт персональные данные третьим лицам для рекламы. Передача допускается только в случаях, предусмотренных законодательством РФ, либо техническому провайдеру хранения (Supabase) для работы авторизации и синхронизации.\n\n4. Права пользователя\nПользователь имеет право:\n— запрашивать информацию о своих персональных данных;\n— требовать уточнения или удаления своих данных и аккаунта;\n— отозвать согласие на обработку персональных данных, обратившись к администрации Платформы.\n\n5. Согласие пользователя\nОтмечая соответствующий флажок при регистрации, пользователь подтверждает, что ознакомился с настоящим Соглашением и Правилами сообщества, и свободно, своей волей и в своём интересе даёт согласие на обработку указанных персональных данных на описанных условиях.",
+        bannedWords: ''
       };
 
       const ERA_LABELS = {
@@ -1390,6 +1427,144 @@
           </div>`).join('');
       }
 
+      function normalizePhoneAdmin(p) {
+        return String(p || '').replace(/\D+/g, '');
+      }
+
+      function getUserKeyAdmin(u) {
+        if (!u) return '';
+        if (u.email) return u.email.toLowerCase();
+        return normalizePhoneAdmin(u.phone);
+      }
+
+      function getUserStats(u) {
+        const key = getUserKeyAdmin(u);
+        const normPhone = normalizePhoneAdmin(u.phone);
+        const fioLow = (u.fio || u.name || '').trim().toLowerCase();
+        const emailLow = (u.email || '').trim().toLowerCase();
+
+        const uv = state.userVotes || {};
+        const votedIds = Array.from(new Set([
+          ...(normPhone && Array.isArray(uv[normPhone]) ? uv[normPhone] : []),
+          ...(u.phone && Array.isArray(uv[u.phone]) ? uv[u.phone] : [])
+        ]));
+        const votedIdeas = votedIds
+          .map(id => (state.ideas || []).find(i => i.id === id))
+          .filter(Boolean);
+
+        const matchOwner = (item) => {
+          const cb = (item.createdBy || '').trim().toLowerCase();
+          if (cb && (cb === key || (emailLow && cb === emailLow) || (normPhone && cb === normPhone))) return true;
+          const auth = (item.author || '').trim().toLowerCase();
+          if (fioLow && fioLow.length >= 3 && auth && auth === fioLow) return true;
+          return false;
+        };
+
+        const ideas = (state.ideas || []).filter(matchOwner);
+        const memories = (state.memories || []).filter(matchOwner);
+        const crafts = (state.crafts || []).filter(matchOwner);
+        const dialogues = (state.dialogues || []).filter(matchOwner);
+        return {
+          votesCount: votedIds.length,
+          votedIdeas,
+          ideas,
+          memories,
+          crafts,
+          dialogues,
+          totalPosts: ideas.length + memories.length + crafts.length + dialogues.length
+        };
+      }
+
+      function openUserStatsModal(idx) {
+        const u = (state.users || [])[idx];
+        if (!u) return;
+        const modal = document.getElementById('userStatsModal');
+        const titleEl = document.getElementById('userStatsTitle');
+        const bodyEl = document.getElementById('userStatsBody');
+        const s = getUserStats(u);
+        const name = u.fio || u.name || u.email || 'Пользователь';
+        titleEl.textContent = 'Статистика: ' + name;
+
+        const consentStr = u.consentAcceptedAt
+          ? new Date(u.consentAcceptedAt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : 'не зафиксировано';
+
+        const renderList = (arr, emptyTxt, itemFn) => {
+          if (!arr.length) return `<div style="font-size:0.83rem; color:var(--ink-muted); padding:6px 0;">${emptyTxt}</div>`;
+          return `<ul class="ustats-list">${arr.map(itemFn).join('')}</ul>`;
+        };
+
+        const st = u.status || 'active';
+        const isFrozen = st === 'frozen' && Number(u.frozenUntil) > Date.now();
+        const isBanned = st === 'banned';
+        const statusTxt = isBanned
+          ? `Заблокирован (${u.banReason || 'без причины'})`
+          : isFrozen
+            ? `Заморожен до ${new Date(Number(u.frozenUntil)).toLocaleString('ru-RU')} (${u.banReason || 'без причины'})`
+            : 'Активен';
+
+        bodyEl.innerHTML = `
+          <div style="font-size:0.84rem; color:var(--ink-muted); line-height:1.5; margin-bottom:8px;">
+            <div><strong>Email:</strong> ${escapeHtml(u.email || '—')} · <strong>Тел.:</strong> ${escapeHtml(u.phone || '—')}</div>
+            <div><strong>Дата рождения:</strong> ${escapeHtml(u.birth || u.dob || u.birthDate || '—')} · <strong>Статус:</strong> ${escapeHtml(statusTxt)}</div>
+            <div><strong>Согласие на ПДн:</strong> ${escapeHtml(consentStr)}</div>
+          </div>
+
+          <div class="ustats-grid">
+            <div class="ustats-kpi"><div class="ustats-kpi-num">${s.votesCount}</div><div class="ustats-kpi-lbl">Голосов</div></div>
+            <div class="ustats-kpi"><div class="ustats-kpi-num">${s.ideas.length}</div><div class="ustats-kpi-lbl">Проектов (идей)</div></div>
+            <div class="ustats-kpi"><div class="ustats-kpi-num">${s.memories.length}</div><div class="ustats-kpi-lbl">Воспоминаний</div></div>
+            <div class="ustats-kpi"><div class="ustats-kpi-num">${s.crafts.length + s.dialogues.length}</div><div class="ustats-kpi-lbl">Ремёсел / диалогов</div></div>
+          </div>
+
+          <div class="ustats-section">
+            <h4>За какие проекты проголосовал (${s.votedIdeas.length})</h4>
+            ${renderList(s.votedIdeas, 'Пока не голосовал ни за один проект.', i => `
+              <li class="ustats-item">
+                <span>${escapeHtml(i.title || 'Без названия')}</span>
+                <span class="ustats-meta">Всего голосов: ${Number(i.votes || 0)}</span>
+              </li>`)}
+          </div>
+
+          <div class="ustats-section">
+            <h4>Его проекты — «Конструктор будущего» (${s.ideas.length})</h4>
+            ${renderList(s.ideas, 'Собственных проектов пока нет.', i => `
+              <li class="ustats-item">
+                <span><strong>${escapeHtml(i.title || 'Без названия')}</strong>${i.place ? ' · ' + escapeHtml(i.place) : ''}</span>
+                <span class="ustats-meta">♥ ${Number(i.votes || 0)}</span>
+              </li>`)}
+          </div>
+
+          <div class="ustats-section">
+            <h4>Его воспоминания — «Карта памяти» (${s.memories.length})</h4>
+            ${renderList(s.memories, 'Меток памяти пока нет.', m => `
+              <li class="ustats-item">
+                <span>${escapeHtml(m.title || 'Без названия')}</span>
+                <span class="ustats-meta">${escapeHtml(ERA_LABELS[m.era] || m.era || '')} · ${escapeHtml(m.year || '')}</span>
+              </li>`)}
+          </div>
+
+          <div class="ustats-section">
+            <h4>Ремёсла и смыслы (${s.crafts.length})</h4>
+            ${renderList(s.crafts, 'Записей пока нет.', c => `
+              <li class="ustats-item">
+                <span>${escapeHtml(c.title || 'Без названия')}</span>
+                <span class="ustats-meta">${escapeHtml(c.cat || '')}</span>
+              </li>`)}
+          </div>
+
+          <div class="ustats-section">
+            <h4>Диалог поколений (${s.dialogues.length})</h4>
+            ${renderList(s.dialogues, 'Историй пока нет.', d => `
+              <li class="ustats-item">
+                <span>${escapeHtml(d.title || 'Без названия')}</span>
+                <span class="ustats-meta">${escapeHtml(d.tag || '')}</span>
+              </li>`)}
+          </div>
+        `;
+        modal.classList.remove('hidden');
+      }
+
       function renderUsers() {
         const q = (document.getElementById('searchUsers').value || '').toLowerCase();
         const allUsers = state.users || [];
@@ -1398,21 +1573,42 @@
         );
         const tbody = document.getElementById('tableUsers');
         if (!indexed.length) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
           return;
         }
-        tbody.innerHTML = indexed.map(({ u, idx }) => `
+        tbody.innerHTML = indexed.map(({ u, idx }) => {
+          const st = u.status || 'active';
+          const isFrozen = st === 'frozen' && Number(u.frozenUntil) > Date.now();
+          const isBanned = st === 'banned';
+          let badge = '<span class="status-badge status-active">Активен</span>';
+          if (isBanned) {
+            badge = `<span class="status-badge status-banned" title="${escapeHtml(u.banReason || '')}">Заблокирован</span>` + (u.banReason ? `<div style="font-size:0.72rem; color:var(--ink-muted); margin-top:2px;">${escapeHtml(u.banReason)}</div>` : '');
+          } else if (isFrozen) {
+            const dStr = new Date(Number(u.frozenUntil)).toLocaleDateString('ru-RU');
+            badge = `<span class="status-badge status-frozen" title="${escapeHtml(u.banReason || '')}">Заморожен до ${dStr}</span>` + (u.banReason ? `<div style="font-size:0.72rem; color:var(--ink-muted); margin-top:2px;">${escapeHtml(u.banReason)}</div>` : '');
+          }
+          return `
           <tr>
-            <td>${escapeHtml(u.name || u.fio || '—')}</td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(u.name || u.fio || '—')}</div>
+              <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:2px;">Голосов: ${getUserStats(u).votesCount} · Публ.: ${getUserStats(u).totalPosts}</div>
+            </td>
             <td>${escapeHtml(u.email || '—')}</td>
             <td>${escapeHtml(u.phone || '—')}</td>
             <td>${escapeHtml(u.birth || u.dob || u.birthDate || '—')}</td>
+            <td>${badge}</td>
             <td style="white-space:nowrap; display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" data-stats-user="${idx}">Статистика</button>
+              ${(isFrozen || isBanned)
+                ? `<button class="btn btn-outline btn-sm" data-unblock-user="${idx}">Разблокировать</button>`
+                : `<button class="btn btn-warn btn-sm" data-freeze-user="${idx}">Заморозить</button>
+                   <button class="btn btn-danger btn-sm" data-ban-user="${idx}">Заблокировать</button>`}
               ${u.email ? `<button class="btn btn-outline btn-sm" data-recover-user="${idx}">Письмо сброса</button>` : ''}
               <button class="btn btn-outline btn-sm" data-temp-pass="${idx}">Врем. пароль</button>
               <button class="btn btn-danger btn-sm" data-del-user="${idx}">Удалить</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       }
 
       function openEditModal(type, id = null) {
@@ -1610,6 +1806,54 @@
           });
           return;
         }
+        const statsBtn = e.target.closest('[data-stats-user]');
+        if (statsBtn) {
+          openUserStatsModal(Number(statsBtn.dataset.statsUser));
+          return;
+        }
+        const freezeBtn = e.target.closest('[data-freeze-user]');
+        if (freezeBtn) {
+          const u = (state.users || [])[Number(freezeBtn.dataset.freezeUser)];
+          if (!u) return;
+          const daysRaw = prompt(`На сколько дней заморозить «${u.fio || u.email}»? (например: 1, 3, 7 или 30)`, '7');
+          if (daysRaw === null) return;
+          const days = Math.max(1, parseInt(daysRaw, 10) || 7);
+          const reason = prompt('Укажите причину заморозки:', 'Нарушение правил сообщества');
+          if (reason === null) return;
+          u.status = 'frozen';
+          u.frozenUntil = Date.now() + days * 24 * 60 * 60 * 1000;
+          u.banReason = reason.trim() || 'Нарушение правил сообщества';
+          saveState();
+          renderUsers();
+          showToast(`Аккаунт заморожен на ${days} дн.`);
+          return;
+        }
+        const banBtn = e.target.closest('[data-ban-user]');
+        if (banBtn) {
+          const u = (state.users || [])[Number(banBtn.dataset.banUser)];
+          if (!u) return;
+          const reason = prompt(`Заблокировать навсегда «${u.fio || u.email}»? Укажите причину:`, 'Грубое нарушение правил сообщества');
+          if (reason === null) return;
+          u.status = 'banned';
+          u.frozenUntil = 0;
+          u.banReason = reason.trim() || 'Нарушение правил сообщества';
+          saveState();
+          renderUsers();
+          showToast('Пользователь заблокирован');
+          return;
+        }
+        const unblockBtn = e.target.closest('[data-unblock-user]');
+        if (unblockBtn) {
+          const u = (state.users || [])[Number(unblockBtn.dataset.unblockUser)];
+          if (!u) return;
+          u.status = 'active';
+          u.frozenUntil = 0;
+          u.banReason = '';
+          saveState();
+          renderUsers();
+          showToast('Пользователь разблокирован');
+          return;
+        }
         const delUser = e.target.closest('[data-del-user]');
         if (delUser) {
           if (confirm('Удалить пользователя?')) {
@@ -1655,6 +1899,10 @@
       document.getElementById('searchIdeas').addEventListener('input', renderIdeas);
       ['searchDialogues', 'filterDialogueTag'].forEach(id => document.getElementById(id).addEventListener('input', renderDialogues));
       document.getElementById('searchUsers').addEventListener('input', renderUsers);
+      document.getElementById('userStatsCloseBtn').addEventListener('click', () => document.getElementById('userStatsModal').classList.add('hidden'));
+      document.getElementById('userStatsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'userStatsModal') e.target.classList.add('hidden');
+      });
 
       document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
       document.getElementById('quickCloudPushBtn').addEventListener('click', () => pushToCloud(false));
@@ -1713,5 +1961,16 @@
       initAuth();
     })();
   </script>
+
+  <!-- User Stats Modal -->
+  <div class="modal-backdrop hidden" id="userStatsModal" role="dialog" aria-modal="true" aria-labelledby="userStatsTitle">
+    <div class="modal-card" style="max-width:640px; max-height:90vh; overflow-y:auto;">
+      <div class="modal-header">
+        <h3 id="userStatsTitle" style="margin:0;">Статистика пользователя</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="userStatsCloseBtn">Закрыть</button>
+      </div>
+      <div id="userStatsBody" style="margin-top:10px;"></div>
+    </div>
+  </div>
 </body>
 </html>
