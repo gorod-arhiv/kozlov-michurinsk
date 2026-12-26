@@ -813,6 +813,7 @@
               <thead>
                 <tr>
                   <th>ФИО</th>
+                  <th>Email</th>
                   <th>Телефон</th>
                   <th>Дата рождения</th>
                   <th>Действия</th>
@@ -1391,18 +1392,26 @@
 
       function renderUsers() {
         const q = (document.getElementById('searchUsers').value || '').toLowerCase();
-        const list = (state.users || []).filter(u => !q || `${u.name || u.fio || ''} ${u.phone || ''}`.toLowerCase().includes(q));
+        const allUsers = state.users || [];
+        const indexed = allUsers.map((u, idx) => ({ u, idx })).filter(({ u }) =>
+          !q || `${u.name || u.fio || ''} ${u.email || ''} ${u.phone || ''}`.toLowerCase().includes(q)
+        );
         const tbody = document.getElementById('tableUsers');
-        if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
+        if (!indexed.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
           return;
         }
-        tbody.innerHTML = list.map((u, idx) => `
+        tbody.innerHTML = indexed.map(({ u, idx }) => `
           <tr>
             <td>${escapeHtml(u.name || u.fio || '—')}</td>
+            <td>${escapeHtml(u.email || '—')}</td>
             <td>${escapeHtml(u.phone || '—')}</td>
-            <td>${escapeHtml(u.dob || u.birthDate || '—')}</td>
-            <td><button class="btn btn-danger btn-sm" data-del-user="${idx}">Удалить</button></td>
+            <td>${escapeHtml(u.birth || u.dob || u.birthDate || '—')}</td>
+            <td style="white-space:nowrap; display:flex; gap:6px; flex-wrap:wrap;">
+              ${u.email ? `<button class="btn btn-outline btn-sm" data-recover-user="${idx}">Письмо сброса</button>` : ''}
+              <button class="btn btn-outline btn-sm" data-temp-pass="${idx}">Врем. пароль</button>
+              <button class="btn btn-danger btn-sm" data-del-user="${idx}">Удалить</button>
+            </td>
           </tr>`).join('');
       }
 
@@ -1563,6 +1572,42 @@
             saveState();
             showToast('Удалено');
           }
+          return;
+        }
+        const recoverBtn = e.target.closest('[data-recover-user]');
+        if (recoverBtn) {
+          const u = (state.users || [])[Number(recoverBtn.dataset.recoverUser)];
+          if (!u || !u.email) return;
+          if (!isCloudConfigured()) { showToast('Сначала подключите Supabase'); return; }
+          fetch(cloudCfg.url.replace(/\/+$/, '') + '/auth/v1/recover', {
+            method: 'POST',
+            headers: { 'apikey': cloudCfg.key, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: u.email })
+          }).then(async (res) => {
+            if (!res.ok) throw new Error(await res.text());
+            showToast('Письмо для сброса отправлено на ' + u.email);
+            logSync('Отправлено письмо сброса пароля: ' + u.email);
+          }).catch(err => {
+            showToast('Не удалось отправить письмо');
+            logSync('Ошибка сброса пароля: ' + err.message);
+          });
+          return;
+        }
+        const tempBtn = e.target.closest('[data-temp-pass]');
+        if (tempBtn) {
+          const u = (state.users || [])[Number(tempBtn.dataset.tempPass)];
+          if (!u) return;
+          const np = prompt('Введите новый временный пароль (от 6 символов) для ' + (u.fio || u.name || u.email || u.phone) + ':');
+          if (!np || np.length < 6) {
+            if (np !== null) showToast('Пароль должен быть не короче 6 символов');
+            return;
+          }
+          sha256(np).then(h => {
+            u.passHash = h;
+            saveState();
+            showToast('Временный пароль задан! Передайте его пользователю.');
+            logSync('Задан временный пароль для: ' + (u.email || u.phone || u.fio));
+          });
           return;
         }
         const delUser = e.target.closest('[data-del-user]');
