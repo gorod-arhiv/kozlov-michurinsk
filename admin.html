@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Панель управления — Козлов — Мичуринск</title>
   <style>
     :root {
@@ -44,18 +44,19 @@
       --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     .hidden { display: none !important; }
 
-    /* Login screen */
+    /* Login */
     .login-wrap {
       min-height: 100vh;
       display: flex;
@@ -69,7 +70,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 32px 28px;
+      padding: 30px 24px;
       box-shadow: var(--shadow-lg);
       text-align: center;
     }
@@ -83,26 +84,18 @@
       font-weight: 600;
       margin-bottom: 12px;
     }
-    .login-card h1 {
-      font-family: var(--font-serif);
-      font-size: 1.6rem;
-      margin-bottom: 6px;
-    }
-    .login-card p {
-      color: var(--ink-muted);
-      font-size: 0.9rem;
-      margin-bottom: 22px;
-    }
+    .login-card h1 { font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 6px; }
+    .login-card p { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 20px; }
     .login-error {
       color: var(--burgundy);
       background: var(--burgundy-soft);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 0.85rem;
       margin-bottom: 12px;
     }
 
-    /* Layout */
+    /* Shell */
     .app-shell {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -112,35 +105,21 @@
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 22px 16px;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
     }
 
-    .brand {
-      padding: 0 6px;
-    }
-    .brand h2 {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      color: var(--accent);
-      line-height: 1.25;
-    }
-    .brand small {
-      color: var(--ink-muted);
-      font-size: 0.78rem;
-    }
+    .brand { padding: 0 6px; }
+    .brand h2 { font-family: var(--font-serif); font-size: 1.18rem; color: var(--accent); line-height: 1.25; }
+    .brand small { color: var(--ink-muted); font-size: 0.78rem; }
 
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-btn {
       width: 100%;
       text-align: left;
@@ -155,7 +134,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      font-family: inherit;
     }
     .nav-btn:hover { background: var(--surface-alt); }
     .nav-btn.active {
@@ -165,30 +147,30 @@
       font-weight: 600;
     }
     .nav-count {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--surface-alt);
       color: var(--ink-muted);
     }
-    .nav-btn.active .nav-count {
-      background: var(--surface);
-      color: var(--accent);
-    }
+    .nav-btn.active .nav-count { background: var(--surface); color: var(--accent); }
 
     .sidebar-footer {
       margin-top: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
+    .mobile-bar { display: none; }
+
     .main {
-      padding: 28px 32px 60px;
-      max-width: 1180px;
+      padding: 26px 28px 60px;
+      max-width: 1160px;
       width: 100%;
+      min-width: 0;
     }
 
     .topbar {
@@ -197,19 +179,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    .topbar h1 {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      line-height: 1.2;
-    }
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .topbar h1 { font-family: var(--font-serif); font-size: 1.65rem; line-height: 1.2; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .status-pill {
       display: inline-flex;
@@ -228,12 +201,7 @@
       color: var(--accent);
       border-color: var(--border);
     }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
     /* Buttons */
     .btn {
@@ -241,6 +209,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 40px;
       padding: 9px 15px;
       border-radius: 10px;
       font-size: 0.88rem;
@@ -248,87 +217,60 @@
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      transition: transform 0.1s, background 0.15s;
       font-family: inherit;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-    }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
     .btn-outline:hover { background: var(--surface-alt); }
     .btn-danger {
       background: var(--burgundy-soft);
       color: var(--burgundy);
       border-color: rgba(122, 46, 43, 0.25);
     }
-    .btn-danger:hover { filter: brightness(0.95); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
 
     /* Cards & Grids */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
-    .kpi-val {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-    .kpi-label {
-      color: var(--ink-muted);
-      font-size: 0.82rem;
-      margin-top: 6px;
-    }
+    .kpi-val { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .kpi-label { color: var(--ink-muted); font-size: 0.8rem; margin-top: 5px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-    .card p.muted {
-      color: var(--ink-muted);
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
+    .card h3 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 8px; }
+    .card p.muted { color: var(--ink-muted); font-size: 0.87rem; margin-bottom: 12px; }
 
-    /* Toolbar */
+    /* Forms & Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex: 1;
-    }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 0; }
+
     input[type="text"],
     input[type="password"],
     input[type="number"],
@@ -336,14 +278,16 @@
     select,
     textarea {
       width: 100%;
+      min-height: 42px;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
     }
+    textarea { min-height: 78px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
@@ -352,37 +296,28 @@
     .search-input { max-width: 280px; }
     .filter-select { max-width: 220px; }
 
-    /* List items */
-    .item-list {
-      display: grid;
-      gap: 12px;
-    }
+    /* Items */
+    .item-list { display: grid; gap: 12px; }
     .item-row {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: flex-start;
       justify-content: space-between;
     }
     .item-thumb {
       width: 72px;
-      height: 54px;
+      height: 56px;
       border-radius: 8px;
       object-fit: cover;
       background: var(--surface-alt);
       flex-shrink: 0;
     }
     .item-body { flex: 1; min-width: 0; }
-    .item-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 4px;
-    }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
     .tag {
       font-size: 0.74rem;
       font-weight: 600;
@@ -393,11 +328,7 @@
     }
     .tag.gold { background: var(--gold-soft); color: var(--gold); }
     .tag.burgundy { background: var(--burgundy-soft); color: var(--burgundy); }
-    .item-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 3px;
-    }
+    .item-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 3px; word-break: break-word; }
     .item-desc {
       font-size: 0.85rem;
       color: var(--ink-muted);
@@ -406,133 +337,96 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .item-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     /* Table */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
     th {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ink-muted);
       background: var(--surface-alt);
+      white-space: nowrap;
     }
 
     /* Form grid */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .form-group.full { grid-column: 1 / -1; }
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-muted);
+    label { font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); }
+
+    .upload-preview {
+      margin-top: 8px;
+      max-width: 180px;
+      max-height: 120px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      display: block;
     }
 
     .code-box {
       background: #171d19;
       color: #dce7de;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      padding: 14px;
+      font-size: 0.78rem;
+      padding: 12px;
       border-radius: 10px;
       overflow-x: auto;
       white-space: pre;
       line-height: 1.45;
       margin: 10px 0 12px;
     }
-
     .log-box {
       background: var(--surface-alt);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
       max-height: 150px;
       overflow-y: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
-
-    .switch-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 10px 0;
-      font-size: 0.9rem;
-    }
-    .switch-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    .switch-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 0.9rem; }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(12, 18, 14, 0.58);
+      background: rgba(12, 18, 14, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 1000;
     }
     .modal {
       width: 100%;
       max-width: 620px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-lg);
     }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .modal-head h3 {
-      font-family: var(--font-serif);
-      font-size: 1.3rem;
-    }
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h3 { font-family: var(--font-serif); font-size: 1.25rem; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
       background: var(--ink);
       color: var(--surface);
       padding: 11px 18px;
@@ -541,16 +435,17 @@
       font-weight: 500;
       box-shadow: var(--shadow-lg);
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       z-index: 2000;
+      max-width: 92vw;
+      text-align: center;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 32px 16px;
       color: var(--ink-muted);
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -558,30 +453,109 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 820px) {
+    .sticky-save-bar {
+      position: sticky;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    /* Mobile-first responsive */
+    @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar {
-        position: static;
+        position: sticky;
+        top: 0;
+        z-index: 200;
         height: auto;
+        padding: 10px 12px;
+        gap: 10px;
         border-right: none;
         border-bottom: 1px solid var(--border);
+        overflow: visible;
       }
-      .nav-list { flex-direction: row; flex-wrap: wrap; }
-      .nav-btn { width: auto; }
-      .main { padding: 18px 14px 50px; }
+      .brand, .sidebar-footer { display: none; }
+      .mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mobile-brand {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--accent);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mobile-actions { display: flex; gap: 6px; flex-shrink: 0; }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .nav-list::-webkit-scrollbar { display: none; }
+      .nav-btn {
+        width: auto;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 0.84rem;
+        background: var(--surface-alt);
+      }
+      .main { padding: 16px 12px 72px; }
+      .topbar h1 { font-size: 1.38rem; }
+      .topbar-actions { width: 100%; justify-content: flex-start; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-val { font-size: 1.55rem; }
       .form-grid { grid-template-columns: 1fr; }
+      .search-input, .filter-select { max-width: 100%; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar-left { flex-direction: column; }
+      .btn { min-height: 44px; }
       .item-row { flex-direction: column; }
+      .item-thumb { width: 100%; height: 150px; }
+      .item-actions { width: 100%; }
+      .item-actions .btn { flex: 1; }
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="url"],
+      select,
+      textarea { font-size: 16px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        max-width: 100%;
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        padding: 20px 16px max(22px, env(safe-area-inset-bottom));
+      }
+      .modal-foot { flex-direction: column-reverse; }
+      .modal-foot .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Login Screen -->
+  <!-- Login -->
   <div id="loginScreen" class="login-wrap">
     <div class="login-card">
       <span class="login-badge">Города-архивы</span>
       <h1>Панель управления</h1>
-      <p>Козлов — Мичуринск (2026–2045). Введите пароль администратора для доступа к базе данных.</p>
+      <p>Козлов — Мичуринск (2026–2045). Введите пароль администратора для доступа к сайту и базе данных.</p>
       <div id="loginError" class="login-error hidden">Неверный пароль. Попробуйте снова.</div>
       <form id="loginForm">
         <div class="form-group" style="text-align:left;">
@@ -591,49 +565,38 @@
         <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Войти в панель</button>
       </form>
       <p style="margin-top:14px; font-size:0.78rem; color:var(--ink-muted);">
-        Пароль по умолчанию: <code>admin2026</code> (сменить можно в разделе «Настройки»).
+        Пароль по умолчанию: <code>admin2026</code> (меняется во вкладке «Настройки»).
       </p>
     </div>
   </div>
 
-  <!-- Main App -->
+  <!-- App -->
   <div id="appShell" class="app-shell hidden">
     <aside class="sidebar">
+      <div class="mobile-bar">
+        <div class="mobile-brand">Козлов — Мичуринск</div>
+        <div class="mobile-actions">
+          <a href="index.html" class="btn btn-outline btn-sm">Сайт</a>
+          <button class="btn btn-outline btn-sm" id="mobileThemeBtn" aria-label="Тема">◐</button>
+          <button class="btn btn-danger btn-sm" id="mobileLogoutBtn" aria-label="Выйти">Выход</button>
+        </div>
+      </div>
+
       <div class="brand">
         <h2>Козлов — Мичуринск</h2>
         <small>Админ-панель проекта</small>
       </div>
 
       <nav class="nav-list" aria-label="Разделы панели">
-        <button class="nav-btn active" data-section="dashboard">
-          <span>Обзор</span>
-        </button>
-        <button class="nav-btn" data-section="memories">
-          <span>Карта памяти</span>
-          <span class="nav-count" id="cntMemories">0</span>
-        </button>
-        <button class="nav-btn" data-section="crafts">
-          <span>Ремёсла и смыслы</span>
-          <span class="nav-count" id="cntCrafts">0</span>
-        </button>
-        <button class="nav-btn" data-section="ideas">
-          <span>Идеи будущего</span>
-          <span class="nav-count" id="cntIdeas">0</span>
-        </button>
-        <button class="nav-btn" data-section="dialogues">
-          <span>Диалог поколений</span>
-          <span class="nav-count" id="cntDialogues">0</span>
-        </button>
-        <button class="nav-btn" data-section="users">
-          <span>Пользователи</span>
-          <span class="nav-count" id="cntUsers">0</span>
-        </button>
-        <button class="nav-btn" data-section="database">
-          <span>База данных</span>
-        </button>
-        <button class="nav-btn" data-section="settings">
-          <span>Настройки</span>
-        </button>
+        <button class="nav-btn active" data-section="dashboard"><span>Обзор</span></button>
+        <button class="nav-btn" data-section="content"><span>Тексты сайта</span></button>
+        <button class="nav-btn" data-section="memories"><span>Карта памяти</span><span class="nav-count" id="cntMemories">0</span></button>
+        <button class="nav-btn" data-section="crafts"><span>Ремёсла</span><span class="nav-count" id="cntCrafts">0</span></button>
+        <button class="nav-btn" data-section="ideas"><span>Идеи 2035</span><span class="nav-count" id="cntIdeas">0</span></button>
+        <button class="nav-btn" data-section="dialogues"><span>Диалог</span><span class="nav-count" id="cntDialogues">0</span></button>
+        <button class="nav-btn" data-section="users"><span>Люди</span><span class="nav-count" id="cntUsers">0</span></button>
+        <button class="nav-btn" data-section="database"><span>База данных</span></button>
+        <button class="nav-btn" data-section="settings"><span>Настройки</span></button>
       </nav>
 
       <div class="sidebar-footer">
@@ -647,63 +610,129 @@
       <header class="topbar">
         <h1 id="pageTitle">Обзор базы данных</h1>
         <div class="topbar-actions">
-          <span class="status-pill" id="cloudStatusPill">
+          <span class="status-pill online" id="cloudStatusPill">
             <span class="status-dot"></span>
-            <span id="cloudStatusText">Локальная БД (браузер)</span>
+            <span id="cloudStatusText">Supabase: автосохранение</span>
           </span>
-          <button class="btn btn-outline btn-sm" id="quickExportBtn">Скачать JSON</button>
-          <button class="btn btn-primary btn-sm hidden" id="quickCloudPushBtn">Сохранить в облако</button>
+          <button class="btn btn-outline btn-sm" id="quickPullBtn">Обновить ↓</button>
+          <button class="btn btn-primary btn-sm" id="quickCloudPushBtn">Сохранить ↑</button>
         </div>
       </header>
 
       <!-- Dashboard -->
       <section id="sec-dashboard">
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiMemories">0</div>
-            <div class="kpi-label">Меток на карте памяти</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiCrafts">0</div>
-            <div class="kpi-label">Ремёсел и смыслов</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiIdeas">0</div>
-            <div class="kpi-label">Идей будущего</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiDialogues">0</div>
-            <div class="kpi-label">Записей диалога</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiVotes">0</div>
-            <div class="kpi-label">Всего голосов</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-val" id="kpiUsers">0</div>
-            <div class="kpi-label">Пользователей</div>
-          </div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiMemories">0</div><div class="kpi-label">Меток на карте</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiCrafts">0</div><div class="kpi-label">Ремёсел и смыслов</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiIdeas">0</div><div class="kpi-label">Идей будущего</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiDialogues">0</div><div class="kpi-label">Записей диалога</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiVotes">0</div><div class="kpi-label">Всего голосов</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpiUsers">0</div><div class="kpi-label">Пользователей</div></div>
         </div>
 
         <div class="card">
-          <h3>Как устроено сохранение данных</h3>
-          <p class="muted">
-            Панель использует тот же ключ хранилища <code>kozlov_michurinsk_archive_v4</code>, что и основной сайт <code>index.html</code>. Любые изменения сразу видны на вашем сайте в этом же браузере.
-          </p>
+          <h3>Полное управление сайтом с телефона и ПК</h3>
           <p class="muted" style="margin-bottom:0;">
-            Чтобы база данных была <strong>единой для всех посетителей</strong> (не только в вашем браузере), подключите бесплатную облачную базу <strong>Supabase</strong> во вкладке «База данных».
+            Подключение к вашему облаку <strong>Supabase</strong> уже встроено — на телефоне ничего настраивать заново не нужно. При входе панель автоматически загружает свежую базу, а любое изменение текстов, карточек или фотографий сразу сохраняется в облако и отображается на основном сайте.
           </p>
         </div>
 
         <div class="card">
           <h3>Быстрые действия</h3>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
-            <button class="btn btn-primary" data-quick-add="memories">+ Новая метка памяти</button>
-            <button class="btn btn-outline" data-quick-add="crafts">+ Новое ремесло</button>
-            <button class="btn btn-outline" data-quick-add="ideas">+ Новая идея 2035–2045</button>
-            <button class="btn btn-outline" data-quick-add="dialogues">+ Запись диалога</button>
+            <button class="btn btn-primary" data-jump="content">Изменить тексты сайта</button>
+            <button class="btn btn-outline" data-quick-add="memories">+ Метка памяти</button>
+            <button class="btn btn-outline" data-quick-add="crafts">+ Ремесло</button>
+            <button class="btn btn-outline" data-quick-add="ideas">+ Идея будущего</button>
+            <button class="btn btn-outline" data-quick-add="dialogues">+ Диалог поколений</button>
           </div>
         </div>
+      </section>
+
+      <!-- Site Texts Editor -->
+      <section id="sec-content" class="hidden">
+        <form id="siteContentForm">
+          <div class="card">
+            <h3>Шапка и заголовок вкладки</h3>
+            <div class="form-grid">
+              <div class="form-group full"><label>Заголовок вкладки браузера (title)</label><input type="text" data-sc-field="pageTitle" /></div>
+              <div class="form-group"><label>Название в шапке</label><input type="text" data-sc-field="brandTitle" /></div>
+              <div class="form-group"><label>Подпись под названием</label><input type="text" data-sc-field="brandSub" /></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Главный экран (Hero)</h3>
+            <div class="form-grid">
+              <div class="form-group full"><label>Плашка над заголовком</label><input type="text" data-sc-field="heroKicker" /></div>
+              <div class="form-group full"><label>Главный заголовок</label><input type="text" data-sc-field="heroTitle" /></div>
+              <div class="form-group full"><label>Описание проекта</label><textarea data-sc-field="heroDesc" rows="3"></textarea></div>
+              <div class="form-group"><label>Кнопка 1 (основная)</label><input type="text" data-sc-field="heroBtn1" /></div>
+              <div class="form-group"><label>Кнопка 2 (дополнительная)</label><input type="text" data-sc-field="heroBtn2" /></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Статистика на главном экране</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Карточка 1 — цифра</label><input type="text" data-sc-field="stat1Num" /></div>
+              <div class="form-group"><label>Карточка 1 — подпись</label><input type="text" data-sc-field="stat1Lbl" /></div>
+              <div class="form-group"><label>Карточка 2 — цифра</label><input type="text" data-sc-field="stat2Num" /></div>
+              <div class="form-group"><label>Карточка 2 — подпись</label><input type="text" data-sc-field="stat2Lbl" /></div>
+              <div class="form-group"><label>Карточка 3 — подпись (число считается само)</label><input type="text" data-sc-field="stat3Lbl" /></div>
+              <div class="form-group"><label>Карточка 4 — подпись (число считается само)</label><input type="text" data-sc-field="stat4Lbl" /></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Четыре слоя платформы</h3>
+            <div class="form-grid">
+              <div class="form-group full"><label>Заголовок секции</label><input type="text" data-sc-field="layersHeading" /></div>
+              <div class="form-group full"><label>Подзаголовок / авторство</label><textarea data-sc-field="layersSub" rows="2"></textarea></div>
+              <div class="form-group"><label>Слой 1 — название</label><input type="text" data-sc-field="layer1Title" /></div>
+              <div class="form-group"><label>Слой 1 — описание</label><textarea data-sc-field="layer1Desc" rows="2"></textarea></div>
+              <div class="form-group"><label>Слой 2 — название</label><input type="text" data-sc-field="layer2Title" /></div>
+              <div class="form-group"><label>Слой 2 — описание</label><textarea data-sc-field="layer2Desc" rows="2"></textarea></div>
+              <div class="form-group"><label>Слой 3 — название</label><input type="text" data-sc-field="layer3Title" /></div>
+              <div class="form-group"><label>Слой 3 — описание</label><textarea data-sc-field="layer3Desc" rows="2"></textarea></div>
+              <div class="form-group"><label>Слой 4 — название</label><input type="text" data-sc-field="layer4Title" /></div>
+              <div class="form-group"><label>Слой 4 — описание</label><textarea data-sc-field="layer4Desc" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Этапы реализации проекта</h3>
+            <div class="form-grid">
+              <div class="form-group full"><label>Заголовок блока</label><input type="text" data-sc-field="roadmapHeading" /></div>
+              <div class="form-group full"><label>Подзаголовок</label><input type="text" data-sc-field="roadmapSub" /></div>
+              <div class="form-group"><label>Этап 1 — срок</label><input type="text" data-sc-field="stage1Time" /></div>
+              <div class="form-group"><label>Этап 1 — название</label><input type="text" data-sc-field="stage1Title" /></div>
+              <div class="form-group full"><label>Этап 1 — описание</label><textarea data-sc-field="stage1Desc" rows="2"></textarea></div>
+              <div class="form-group"><label>Этап 2 — срок</label><input type="text" data-sc-field="stage2Time" /></div>
+              <div class="form-group"><label>Этап 2 — название</label><input type="text" data-sc-field="stage2Title" /></div>
+              <div class="form-group full"><label>Этап 2 — описание</label><textarea data-sc-field="stage2Desc" rows="2"></textarea></div>
+              <div class="form-group"><label>Этап 3 — срок</label><input type="text" data-sc-field="stage3Time" /></div>
+              <div class="form-group"><label>Этап 3 — название</label><input type="text" data-sc-field="stage3Title" /></div>
+              <div class="form-group full"><label>Этап 3 — описание</label><textarea data-sc-field="stage3Desc" rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Подвал сайта (Footer)</h3>
+            <div class="form-group">
+              <label>Текст внизу страницы</label>
+              <textarea data-sc-field="footerText" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="sticky-save-bar">
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Изменения сразу уйдут в Supabase и обновят сайт.</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="resetContentBtn">Вернуть стандарт</button>
+              <button type="submit" class="btn btn-primary btn-sm">Сохранить тексты</button>
+            </div>
+          </div>
+        </form>
       </section>
 
       <!-- Memories -->
@@ -795,22 +824,21 @@
         </div>
       </section>
 
-      <!-- Database & Cloud Sync -->
+      <!-- Database -->
       <section id="sec-database" class="hidden">
         <div class="card">
-          <h3>Подключение облачной базы данных (Supabase)</h3>
+          <h3>Подключение к Supabase (уже настроено)</h3>
           <p class="muted">
-            GitHub Pages — статический хостинг без сервера. Подключите бесплатный проект на <strong>supabase.com</strong>, чтобы база данных сохранялась в облаке (PostgreSQL) и была общей для всех устройств.
+            Ваша база подключена по умолчанию, поэтому панель работает сразу на телефоне и компьютере без повторного ввода ключей.
           </p>
-
           <div class="form-grid">
             <div class="form-group">
               <label for="sbUrl">Supabase Project URL</label>
-              <input type="url" id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" />
+              <input type="url" id="sbUrl" />
             </div>
             <div class="form-group">
-              <label for="sbKey">Supabase Anon (public) Key</label>
-              <input type="text" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+              <label for="sbKey">Supabase Anon / Publishable Key</label>
+              <input type="text" id="sbKey" />
             </div>
             <div class="form-group">
               <label for="sbTable">Название таблицы</label>
@@ -824,14 +852,14 @@
 
           <div class="switch-row">
             <input type="checkbox" id="sbAutoSync" />
-            <label for="sbAutoSync" style="color:var(--ink); font-weight:500;">Автоматически отправлять изменения в Supabase при сохранении</label>
+            <label for="sbAutoSync" style="color:var(--ink); font-weight:500;">Автоматически отправлять изменения в Supabase</label>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
             <button class="btn btn-primary" id="saveCloudCfgBtn">Сохранить настройки</button>
             <button class="btn btn-outline" id="testCloudBtn">Проверить подключение</button>
-            <button class="btn btn-outline" id="pushCloudBtn">Отправить базу в облако ↑</button>
-            <button class="btn btn-outline" id="pullCloudBtn">Загрузить базу из облака ↓</button>
+            <button class="btn btn-outline" id="pushCloudBtn">Отправить в облако ↑</button>
+            <button class="btn btn-outline" id="pullCloudBtn">Загрузить из облака ↓</button>
           </div>
 
           <div style="margin-top:16px;">
@@ -841,44 +869,15 @@
         </div>
 
         <div class="card">
-          <h3>Готовый SQL для создания таблицы в Supabase</h3>
-          <p class="muted">
-            В панели Supabase откройте <strong>SQL Editor → New query</strong>, вставьте код ниже и нажмите <strong>Run</strong>.
-          </p>
-          <div class="code-box" id="sqlSnippet">create table if not exists public.archive_store (
-  id text primary key,
-  data jsonb not null,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.archive_store enable row level security;
-
-create policy "Allow public read" on public.archive_store
-  for select using (true);
-
-create policy "Allow public upsert" on public.archive_store
-  for insert with check (true);
-
-create policy "Allow public update" on public.archive_store
-  for update using (true);</div>
-          <button class="btn btn-outline btn-sm" id="copySqlBtn">Скопировать SQL</button>
-          <p class="muted" style="margin-top:10px; margin-bottom:0; font-size:0.8rem;">
-            Важно: эти политики позволяют запись по публичному ключу для быстрого старта. Перед массовым запуском проекта настройте Supabase Auth и ограничьте запись только для вашей учётной записи администратора.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Резервная копия JSON (локально)</h3>
-          <p class="muted">
-            Экспорт и импорт полностью совместимы с блоком резервного копирования на основном сайте <code>index.html</code>.
-          </p>
+          <h3>Резервная копия JSON</h3>
+          <p class="muted">Совместима с экспортом и импортом на основном сайте <code>index.html</code>.</p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button class="btn btn-primary" id="exportJsonBtn">Экспортировать JSON</button>
+            <button class="btn btn-primary" id="exportJsonBtn">Скачать JSON</button>
             <label class="btn btn-outline" style="cursor:pointer;">
               Импортировать JSON
               <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
             </label>
-            <button class="btn btn-danger" id="clearDbBtn">Очистить локальную базу</button>
+            <button class="btn btn-danger" id="clearDbBtn">Очистить локальную БД</button>
           </div>
           <p id="storageSizeInfo" style="margin-top:12px; font-size:0.82rem; color:var(--ink-muted);"></p>
         </div>
@@ -888,25 +887,16 @@ create policy "Allow public update" on public.archive_store
       <section id="sec-settings" class="hidden">
         <div class="card">
           <h3>Смена пароля администратора</h3>
-          <p class="muted">Пароль хранится в браузере в виде хэша SHA-256. Используется для защиты входа в эту панель.</p>
+          <p class="muted">Пароль хранится в браузере в виде хэша SHA-256 (по умолчанию: <code>admin2026</code>).</p>
           <form id="changePasswordForm" style="max-width:420px;">
-            <div class="form-group">
-              <label for="newPass1">Новый пароль</label>
-              <input type="password" id="newPass1" minlength="4" required placeholder="Минимум 4 символа" />
-            </div>
-            <div class="form-group">
-              <label for="newPass2">Повторите пароль</label>
-              <input type="password" id="newPass2" minlength="4" required placeholder="Повторите новый пароль" />
-            </div>
+            <div class="form-group"><label for="newPass1">Новый пароль</label><input type="password" id="newPass1" minlength="4" required placeholder="Минимум 4 символа" /></div>
+            <div class="form-group"><label for="newPass2">Повторите пароль</label><input type="password" id="newPass2" minlength="4" required placeholder="Повторите новый пароль" /></div>
             <button type="submit" class="btn btn-primary">Обновить пароль</button>
           </form>
         </div>
 
         <div class="card">
-          <h3>Ссылка на панель</h3>
-          <p class="muted" style="margin-bottom:6px;">
-            После загрузки <code>admin.html</code> в корень репозитория GitHub панель будет открываться по адресу:
-          </p>
+          <h3>Ссылка для телефона и ПК</h3>
           <div class="code-box" style="margin-bottom:0;">https://suharev0501-spec.github.io/kozlov-michurinsk/admin.html</div>
         </div>
       </section>
@@ -940,6 +930,53 @@ create policy "Allow public update" on public.archive_store
       const SESSION_KEY = 'km_admin_logged_in_v1';
       const DEFAULT_PASS = 'admin2026';
 
+      const DEFAULT_CLOUD_CFG = {
+        url: 'https://aafhxlhfbvqtxkmbbwyu.supabase.co',
+        key: 'sb_publishable_MWxbACBMtHvZqOHCTazbbw_3UkJugnx',
+        table: 'archive_store',
+        rowId: 'main',
+        autoSync: true
+      };
+
+      const DEFAULT_SITE_CONTENT = {
+        pageTitle: 'Города-архивы: Козлов — Мичуринск (2026–2045)',
+        brandTitle: 'Козлов — Мичуринск',
+        brandSub: 'Города-архивы · 2026–2045',
+        heroKicker: 'Всероссийский конкурс «Россия взгляд в будущее»',
+        heroTitle: 'Города-архивы: Козлов, нынешний Мичуринск',
+        heroDesc: 'Цифровая и живая память малого города. Здесь прошлое Козлова и научное наследие Мичуринска соединяются с идеями жителей на горизонт 2026–2045 годов — чтобы прошлое стало не грузом, а топливом для будущего.',
+        heroBtn1: 'Открыть слои времени',
+        heroBtn2: 'Предложить идею развития',
+        stat1Num: '70%',
+        stat1Lbl: 'городов России (~1100) — малые и средние',
+        stat2Num: '4 слоя',
+        stat2Lbl: 'архив, ремёсла, будущее, диалог',
+        stat3Lbl: 'историй в карте памяти',
+        stat4Lbl: 'идей жителей (2035–2045)',
+        layersHeading: 'Четыре взаимосвязанных слоя платформы',
+        layersSub: 'Концепция проекта «Город-архив будущего» — автор: Сухарев Владислав Михайлович, г. Мичуринск, МичГАУ.',
+        layer1Title: 'Карта живой памяти',
+        layer1Desc: 'Точки города Козлова — Мичуринска с семейными фото, рассказами старожилов, историей утраченных и сохранившихся зданий и легендами.',
+        layer2Title: 'Каталог ремёсел и смыслов',
+        layer2Desc: 'Старинные ремёсла, местные рецепты, а также современные аграрные, инженерные и экологические инициативы региона.',
+        layer3Title: 'Конструктор будущего (2035–2045)',
+        layer3Desc: 'Горожане выкладывают проекты с наглядным макетом «Было» и «Станет» и голосуют за развитие улиц, скверов и мастерских.',
+        layer4Title: 'Городской диалог поколений',
+        layer4Desc: 'Старшеклассники и студенты переводят архивы в цифру, а взрослые помогают собирать и доводить до реализации городские идеи.',
+        roadmapHeading: 'Этапы реализации проекта',
+        roadmapSub: 'Поэтапный план запуска на период 2026–2045 гг. с минимальными стартовыми затратами.',
+        stage1Time: 'Этап 1 · Первые полгода',
+        stage1Title: 'Пилот в Мичуринске',
+        stage1Desc: 'Запуск сайта-шаблона на базе школы, музея или библиотеки. Сбор первых 50–100 историй и приём 10 идей от жителей.',
+        stage2Time: 'Этап 2 · 6–18 месяцев',
+        stage2Title: 'Готовый набор инструментов',
+        stage2Desc: 'Упаковка опыта в понятный методический комплект («коробочное решение») для школ, центров творчества и студенческих объединений.',
+        stage3Time: 'Этап 3 · 2–5 лет',
+        stage3Title: 'Общая сеть по стране',
+        stage3Desc: 'Объединение местных архивов малых городов в единую карту традиций и проектов, ежегодные форумы авторов инициатив.',
+        footerText: 'Проект «Города-архивы» · г. Козлов (нынешний Мичуринск) · Автор концепции: Сухарев В. М., МичГАУ · 2026–2045'
+      };
+
       const ERA_LABELS = {
         past: 'Козлов (Прошлое)',
         present: 'Мичуринск (2026)',
@@ -953,33 +990,31 @@ create policy "Allow public update" on public.archive_store
         dialogues: [],
         users: [],
         currentUserPhone: null,
-        userVotes: {}
+        userVotes: {},
+        siteContent: Object.assign({}, DEFAULT_SITE_CONTENT)
       };
 
       let state = loadState();
       let cloudCfg = loadCloudCfg();
-      let editingCtx = null; // { type: 'memories'|'crafts'|'ideas'|'dialogues', id: string|null }
+      let editingCtx = null;
 
-      // ---------- Helpers ----------
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
       function escapeHtml(str) {
         return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function logSync(msg) {
         const el = document.getElementById('syncLog');
+        if (!el) return;
         const ts = new Date().toLocaleTimeString('ru-RU');
         const line = `[${ts}] ${msg}`;
         el.textContent = el.textContent === 'Ожидание действий...' ? line : `${line}\n${el.textContent}`;
@@ -991,7 +1026,6 @@ create policy "Allow public update" on public.archive_store
           const hash = await crypto.subtle.digest('SHA-256', buf);
           return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-        // Fallback for non-secure context (file://)
         let h = 2166136261;
         for (let i = 0; i < text.length; i++) {
           h ^= text.charCodeAt(i);
@@ -1006,7 +1040,9 @@ create policy "Allow public update" on public.archive_store
           if (raw) {
             const p = JSON.parse(raw);
             if (p && typeof p === 'object') {
-              return Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), p);
+              const merged = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), p);
+              merged.siteContent = Object.assign({}, DEFAULT_SITE_CONTENT, p.siteContent || {});
+              return merged;
             }
           }
         } catch (e) {}
@@ -1017,8 +1053,8 @@ create policy "Allow public update" on public.archive_store
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          showToast('Ошибка: недостаточно места в localStorage');
-          logSync('Ошибка записи в localStorage: ' + e.message);
+          showToast('Недостаточно места в localStorage');
+          logSync('Ошибка localStorage: ' + e.message);
         }
         updateStorageInfo();
         renderAll();
@@ -1030,9 +1066,12 @@ create policy "Allow public update" on public.archive_store
       function loadCloudCfg() {
         try {
           const raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.url && p.key) return Object.assign({}, DEFAULT_CLOUD_CFG, p);
+          }
         } catch (e) {}
-        return { url: '', key: '', table: 'archive_store', rowId: 'main', autoSync: false };
+        return Object.assign({}, DEFAULT_CLOUD_CFG);
       }
 
       function saveCloudCfg() {
@@ -1047,15 +1086,12 @@ create policy "Allow public update" on public.archive_store
       function updateCloudUI() {
         const pill = document.getElementById('cloudStatusPill');
         const txt = document.getElementById('cloudStatusText');
-        const pushBtn = document.getElementById('quickCloudPushBtn');
         if (isCloudConfigured()) {
           pill.classList.add('online');
           txt.textContent = cloudCfg.autoSync ? 'Supabase: автосохранение' : 'Supabase: подключён';
-          pushBtn.classList.remove('hidden');
         } else {
           pill.classList.remove('online');
-          txt.textContent = 'Локальная БД (браузер)';
-          pushBtn.classList.add('hidden');
+          txt.textContent = 'Локальная БД';
         }
       }
 
@@ -1063,10 +1099,9 @@ create policy "Allow public update" on public.archive_store
         const raw = localStorage.getItem(STORAGE_KEY) || '';
         const kb = (new Blob([raw]).size / 1024).toFixed(1);
         const el = document.getElementById('storageSizeInfo');
-        if (el) el.textContent = `Текущий размер локальной базы (${STORAGE_KEY}): ${kb} КБ`;
+        if (el) el.textContent = `Размер локальной базы: ${kb} КБ`;
       }
 
-      // ---------- Supabase REST API ----------
       function sbEndpoint() {
         return cloudCfg.url.replace(/\/+$/, '') + '/rest/v1/' + encodeURIComponent(cloudCfg.table);
       }
@@ -1080,86 +1115,98 @@ create policy "Allow public update" on public.archive_store
       }
 
       async function testCloudConnection() {
-        if (!isCloudConfigured()) {
-          showToast('Заполните URL и Anon Key Supabase');
-          return;
-        }
+        if (!isCloudConfigured()) { showToast('Заполните URL и ключ Supabase'); return; }
         try {
-          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=id,updated_at`, {
-            headers: sbHeaders()
-          });
+          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=id,updated_at`, { headers: sbHeaders() });
           if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
           const rows = await res.json();
           logSync(`Подключение успешно! Найдено записей: ${rows.length}.`);
           showToast('Supabase подключён!');
         } catch (e) {
           logSync('Ошибка проверки: ' + e.message);
-          showToast('Ошибка подключения к Supabase');
+          showToast('Ошибка подключения');
         }
       }
 
       async function pushToCloud(silent = false) {
-        if (!isCloudConfigured()) {
-          if (!silent) showToast('Сначала настройте Supabase');
-          return;
-        }
+        if (!isCloudConfigured()) { if (!silent) showToast('Сначала настройте Supabase'); return; }
         try {
-          const payload = {
-            id: cloudCfg.rowId,
-            data: state,
-            updated_at: new Date().toISOString()
-          };
+          const payloadData = Object.assign({}, state);
+          delete payloadData.currentUserPhone;
           const res = await fetch(`${sbEndpoint()}?on_conflict=id`, {
             method: 'POST',
             headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-            body: JSON.stringify(payload)
+            body: JSON.stringify({ id: cloudCfg.rowId, data: payloadData, updated_at: new Date().toISOString() })
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
-          logSync('База успешно сохранена в Supabase.');
-          if (!silent) showToast('Сохранено в облако Supabase');
+          logSync('База сохранена в Supabase.');
+          if (!silent) showToast('Сохранено в облако');
         } catch (e) {
-          logSync('Ошибка отправки в облако: ' + e.message);
-          if (!silent) showToast('Не удалось сохранить в облако');
+          logSync('Ошибка сохранения: ' + e.message);
+          if (!silent) showToast('Ошибка сохранения в облако');
         }
       }
 
-      async function pullFromCloud() {
-        if (!isCloudConfigured()) {
-          showToast('Сначала настройте Supabase');
-          return;
-        }
+      async function pullFromCloud(silent = false) {
+        if (!isCloudConfigured()) { if (!silent) showToast('Сначала настройте Supabase'); return; }
         try {
-          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=data,updated_at`, {
-            headers: sbHeaders()
-          });
+          const res = await fetch(`${sbEndpoint()}?id=eq.${encodeURIComponent(cloudCfg.rowId)}&select=data,updated_at`, { headers: sbHeaders() });
           if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
           const rows = await res.json();
           if (!rows.length || !rows[0].data) {
-            logSync('В облаке пока нет записи с ID "' + cloudCfg.rowId + '".');
-            showToast('В облаке пока пусто');
+            logSync('В облаке пока нет записи "' + cloudCfg.rowId + '".');
+            if (!silent) showToast('В облаке пока пусто');
             return;
           }
-          state = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), rows[0].data);
+          const remote = rows[0].data;
+          state = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), remote);
+          state.siteContent = Object.assign({}, DEFAULT_SITE_CONTENT, remote.siteContent || {});
           saveState(true);
-          logSync(`База загружена из Supabase (обновлено: ${new Date(rows[0].updated_at).toLocaleString('ru-RU')}).`);
-          showToast('База загружена из облака');
+          fillSiteContentForm();
+          logSync(`Загружено из Supabase (${new Date(rows[0].updated_at).toLocaleString('ru-RU')}).`);
+          if (!silent) showToast('Данные обновлены из облака');
         } catch (e) {
-          logSync('Ошибка загрузки из облака: ' + e.message);
-          showToast('Ошибка загрузки из Supabase');
+          logSync('Ошибка загрузки: ' + e.message);
+          if (!silent) showToast('Ошибка загрузки из облака');
         }
       }
 
-      // ---------- Auth ----------
+      function fillSiteContentForm() {
+        const sc = Object.assign({}, DEFAULT_SITE_CONTENT, state.siteContent || {});
+        document.querySelectorAll('[data-sc-field]').forEach(el => {
+          const k = el.getAttribute('data-sc-field');
+          el.value = sc[k] ?? '';
+        });
+      }
+
+      function compressImageFile(file, maxW = 960, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
       async function initAuth() {
-        if (sessionStorage.getItem(SESSION_KEY) === '1') {
-          showApp();
-        }
+        if (sessionStorage.getItem(SESSION_KEY) === '1') showApp();
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const input = document.getElementById('loginPassword').value;
           const storedHash = localStorage.getItem(PASS_HASH_KEY) || await sha256(DEFAULT_PASS);
-          const inputHash = await sha256(input);
-          if (inputHash === storedHash) {
+          if (await sha256(input) === storedHash) {
             sessionStorage.setItem(SESSION_KEY, '1');
             document.getElementById('loginError').classList.add('hidden');
             showApp();
@@ -1172,22 +1219,17 @@ create policy "Allow public update" on public.archive_store
           e.preventDefault();
           const p1 = document.getElementById('newPass1').value;
           const p2 = document.getElementById('newPass2').value;
-          if (p1 !== p2) {
-            showToast('Пароли не совпадают');
-            return;
-          }
-          const h = await sha256(p1);
-          localStorage.setItem(PASS_HASH_KEY, h);
+          if (p1 !== p2) { showToast('Пароли не совпадают'); return; }
+          localStorage.setItem(PASS_HASH_KEY, await sha256(p1));
           document.getElementById('newPass1').value = '';
           document.getElementById('newPass2').value = '';
-          showToast('Пароль администратора обновлён');
+          showToast('Пароль обновлён');
         });
       }
 
       function showApp() {
         document.getElementById('loginScreen').classList.add('hidden');
         document.getElementById('appShell').classList.remove('hidden');
-        // Hydrate cloud inputs
         document.getElementById('sbUrl').value = cloudCfg.url || '';
         document.getElementById('sbKey').value = cloudCfg.key || '';
         document.getElementById('sbTable').value = cloudCfg.table || 'archive_store';
@@ -1195,17 +1237,19 @@ create policy "Allow public update" on public.archive_store
         document.getElementById('sbAutoSync').checked = Boolean(cloudCfg.autoSync);
         updateCloudUI();
         updateStorageInfo();
+        fillSiteContentForm();
         renderAll();
+        if (isCloudConfigured()) pullFromCloud(true);
       }
 
-      // ---------- Navigation ----------
       const TITLES = {
         dashboard: 'Обзор базы данных',
+        content: 'Тексты сайта',
         memories: 'Карта памяти',
         crafts: 'Ремёсла и смыслы',
-        ideas: 'Конструктор будущего (2035–2045)',
+        ideas: 'Конструктор будущего',
         dialogues: 'Диалог поколений',
-        users: 'Зарегистрированные пользователи',
+        users: 'Пользователи',
         database: 'База данных и облако',
         settings: 'Настройки панели'
       };
@@ -1214,9 +1258,10 @@ create policy "Allow public update" on public.archive_store
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.section === name));
         document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'sec-' + name));
         document.getElementById('pageTitle').textContent = TITLES[name] || 'Панель управления';
+        if (name === 'content') fillSiteContentForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ---------- Renderers ----------
       function renderAll() {
         const mems = state.memories || [];
         const crafts = state.crafts || [];
@@ -1250,14 +1295,10 @@ create policy "Allow public update" on public.archive_store
         const era = document.getElementById('filterEra').value;
         const list = (state.memories || []).filter(m => {
           if (era !== 'all' && m.era !== era) return false;
-          const hay = `${m.title} ${m.year} ${m.author} ${m.desc}`.toLowerCase();
-          return !q || hay.includes(q);
+          return !q || `${m.title} ${m.year} ${m.author} ${m.desc}`.toLowerCase().includes(q);
         });
         const wrap = document.getElementById('listMemories');
-        if (!list.length) {
-          wrap.innerHTML = '<div class="empty-state">Записей пока нет. Нажмите «+ Добавить метку» или импортируйте JSON с сайта.</div>';
-          return;
-        }
+        if (!list.length) { wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>'; return; }
         wrap.innerHTML = list.map(m => `
           <div class="item-row">
             ${m.img ? `<img class="item-thumb" src="${escapeHtml(m.img)}" alt="" />` : ''}
@@ -1265,7 +1306,6 @@ create policy "Allow public update" on public.archive_store
               <div class="item-meta">
                 <span class="tag ${m.era === 'future' ? 'gold' : m.era === 'past' ? 'burgundy' : ''}">${escapeHtml(ERA_LABELS[m.era] || m.era)}</span>
                 <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(m.year || '')}</span>
-                <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(m.lat)}, ${escapeHtml(m.lng)}</span>
               </div>
               <div class="item-title">${escapeHtml(m.title)}</div>
               <div class="item-desc">${escapeHtml(m.desc || '')}</div>
@@ -1274,8 +1314,7 @@ create policy "Allow public update" on public.archive_store
               <button class="btn btn-outline btn-sm" data-edit="memories" data-id="${escapeHtml(m.id)}">Изменить</button>
               <button class="btn btn-danger btn-sm" data-del="memories" data-id="${escapeHtml(m.id)}">Удалить</button>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       }
 
       function renderCrafts() {
@@ -1283,14 +1322,10 @@ create policy "Allow public update" on public.archive_store
         const cat = document.getElementById('filterCraftCat').value;
         const list = (state.crafts || []).filter(c => {
           if (cat !== 'all' && c.cat !== cat) return false;
-          const hay = `${c.title} ${c.cat} ${c.desc}`.toLowerCase();
-          return !q || hay.includes(q);
+          return !q || `${c.title} ${c.cat} ${c.desc}`.toLowerCase().includes(q);
         });
         const wrap = document.getElementById('listCrafts');
-        if (!list.length) {
-          wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>';
-          return;
-        }
+        if (!list.length) { wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>'; return; }
         wrap.innerHTML = list.map(c => `
           <div class="item-row">
             <div class="item-body">
@@ -1302,21 +1337,14 @@ create policy "Allow public update" on public.archive_store
               <button class="btn btn-outline btn-sm" data-edit="crafts" data-id="${escapeHtml(c.id)}">Изменить</button>
               <button class="btn btn-danger btn-sm" data-del="crafts" data-id="${escapeHtml(c.id)}">Удалить</button>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       }
 
       function renderIdeas() {
         const q = (document.getElementById('searchIdeas').value || '').toLowerCase();
-        const list = (state.ideas || []).filter(i => {
-          const hay = `${i.title} ${i.place} ${i.before} ${i.after}`.toLowerCase();
-          return !q || hay.includes(q);
-        });
+        const list = (state.ideas || []).filter(i => !q || `${i.title} ${i.place} ${i.before} ${i.after}`.toLowerCase().includes(q));
         const wrap = document.getElementById('listIdeas');
-        if (!list.length) {
-          wrap.innerHTML = '<div class="empty-state">Идей пока нет.</div>';
-          return;
-        }
+        if (!list.length) { wrap.innerHTML = '<div class="empty-state">Идей пока нет.</div>'; return; }
         wrap.innerHTML = list.map(i => `
           <div class="item-row">
             <div class="item-body">
@@ -1331,8 +1359,7 @@ create policy "Allow public update" on public.archive_store
               <button class="btn btn-outline btn-sm" data-edit="ideas" data-id="${escapeHtml(i.id)}">Изменить</button>
               <button class="btn btn-danger btn-sm" data-del="ideas" data-id="${escapeHtml(i.id)}">Удалить</button>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       }
 
       function renderDialogues() {
@@ -1340,14 +1367,10 @@ create policy "Allow public update" on public.archive_store
         const tag = document.getElementById('filterDialogueTag').value;
         const list = (state.dialogues || []).filter(d => {
           if (tag !== 'all' && d.tag !== tag) return false;
-          const hay = `${d.title} ${d.tag} ${d.group} ${d.author} ${d.desc}`.toLowerCase();
-          return !q || hay.includes(q);
+          return !q || `${d.title} ${d.tag} ${d.group} ${d.author} ${d.desc}`.toLowerCase().includes(q);
         });
         const wrap = document.getElementById('listDialogues');
-        if (!list.length) {
-          wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>';
-          return;
-        }
+        if (!list.length) { wrap.innerHTML = '<div class="empty-state">Записей пока нет.</div>'; return; }
         wrap.innerHTML = list.map(d => `
           <div class="item-row">
             ${d.img ? `<img class="item-thumb" src="${escapeHtml(d.img)}" alt="" />` : ''}
@@ -1363,16 +1386,12 @@ create policy "Allow public update" on public.archive_store
               <button class="btn btn-outline btn-sm" data-edit="dialogues" data-id="${escapeHtml(d.id)}">Изменить</button>
               <button class="btn btn-danger btn-sm" data-del="dialogues" data-id="${escapeHtml(d.id)}">Удалить</button>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       }
 
       function renderUsers() {
         const q = (document.getElementById('searchUsers').value || '').toLowerCase();
-        const list = (state.users || []).filter(u => {
-          const hay = `${u.name || u.fio || ''} ${u.phone || ''}`.toLowerCase();
-          return !q || hay.includes(q);
-        });
+        const list = (state.users || []).filter(u => !q || `${u.name || u.fio || ''} ${u.phone || ''}`.toLowerCase().includes(q));
         const tbody = document.getElementById('tableUsers');
         if (!list.length) {
           tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">Пользователей пока нет.</td></tr>';
@@ -1384,11 +1403,9 @@ create policy "Allow public update" on public.archive_store
             <td>${escapeHtml(u.phone || '—')}</td>
             <td>${escapeHtml(u.dob || u.birthDate || '—')}</td>
             <td><button class="btn btn-danger btn-sm" data-del-user="${idx}">Удалить</button></td>
-          </tr>
-        `).join('');
+          </tr>`).join('');
       }
 
-      // ---------- Modal CRUD ----------
       function openEditModal(type, id = null) {
         editingCtx = { type, id };
         const arr = state[type] || [];
@@ -1396,8 +1413,19 @@ create policy "Allow public update" on public.archive_store
         const fieldsWrap = document.getElementById('modalFields');
         const titleEl = document.getElementById('modalTitle');
 
+        const photoField = `
+          <div class="form-group full">
+            <label>Фото (ссылка или загрузка с телефона)</label>
+            <input type="text" name="img" id="modalImgInput" value="${escapeHtml(existing?.img || '')}" placeholder="https://..." />
+            <label class="btn btn-outline btn-sm" style="margin-top:6px; width:fit-content; cursor:pointer;">
+              Выбрать фото с устройства
+              <input type="file" id="modalImgFile" accept="image/*" class="hidden" />
+            </label>
+            <img id="modalImgPreview" class="upload-preview ${existing?.img ? '' : 'hidden'}" src="${escapeHtml(existing?.img || '')}" alt="" />
+          </div>`;
+
         if (type === 'memories') {
-          titleEl.textContent = existing ? 'Редактировать метку памяти' : 'Новая метка памяти';
+          titleEl.textContent = existing ? 'Изменить метку памяти' : 'Новая метка памяти';
           fieldsWrap.innerHTML = `
             <div class="form-grid">
               <div class="form-group full"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
@@ -1413,10 +1441,10 @@ create policy "Allow public update" on public.archive_store
               <div class="form-group"><label>Долгота (lng)</label><input type="number" step="any" name="lng" required value="${escapeHtml(existing?.lng ?? 40.4898)}" /></div>
               <div class="form-group full"><label>Автор / источник</label><input type="text" name="author" value="${escapeHtml(existing?.author || '')}" /></div>
               <div class="form-group full"><label>Описание</label><textarea name="desc" rows="3">${escapeHtml(existing?.desc || '')}</textarea></div>
-              <div class="form-group full"><label>URL изображения (или оставьте пустым)</label><input type="text" name="img" value="${escapeHtml(existing?.img || '')}" placeholder="https://..." /></div>
+              ${photoField}
             </div>`;
         } else if (type === 'crafts') {
-          titleEl.textContent = existing ? 'Редактировать ремесло' : 'Новая запись «Ремёсла и смыслы»';
+          titleEl.textContent = existing ? 'Изменить ремесло' : 'Новая запись «Ремёсла»';
           const cats = ['Ремёсла', 'Рецепты и традиции', 'Наука и агроинженерия', 'Экология'];
           fieldsWrap.innerHTML = `
             <div class="form-group"><label>Категория</label>
@@ -1425,7 +1453,7 @@ create policy "Allow public update" on public.archive_store
             <div class="form-group"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
             <div class="form-group"><label>Описание</label><textarea name="desc" rows="4" required>${escapeHtml(existing?.desc || '')}</textarea></div>`;
         } else if (type === 'ideas') {
-          titleEl.textContent = existing ? 'Редактировать идею' : 'Новая идея будущего';
+          titleEl.textContent = existing ? 'Изменить идею' : 'Новая идея будущего';
           fieldsWrap.innerHTML = `
             <div class="form-grid">
               <div class="form-group full"><label>Название</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
@@ -1435,7 +1463,7 @@ create policy "Allow public update" on public.archive_store
               <div class="form-group full"><label>Станет</label><textarea name="after" rows="2">${escapeHtml(existing?.after || '')}</textarea></div>
             </div>`;
         } else if (type === 'dialogues') {
-          titleEl.textContent = existing ? 'Редактировать запись диалога' : 'Новая запись «Диалог поколений»';
+          titleEl.textContent = existing ? 'Изменить запись' : 'Новая запись «Диалог»';
           const tags = ['Оцифровка', 'Наставничество', 'Сценарий 2036', 'Рукопись', 'Воспоминание'];
           fieldsWrap.innerHTML = `
             <div class="form-grid">
@@ -1446,9 +1474,28 @@ create policy "Allow public update" on public.archive_store
               <div class="form-group full"><label>Заголовок</label><input type="text" name="title" required value="${escapeHtml(existing?.title || '')}" /></div>
               <div class="form-group full"><label>Автор</label><input type="text" name="author" value="${escapeHtml(existing?.author || '')}" /></div>
               <div class="form-group full"><label>Текст</label><textarea name="desc" rows="3" required>${escapeHtml(existing?.desc || '')}</textarea></div>
-              <div class="form-group full"><label>URL изображения (необязательно)</label><input type="text" name="img" value="${escapeHtml(existing?.img || '')}" /></div>
+              ${photoField}
             </div>`;
         }
+
+        const fileInp = document.getElementById('modalImgFile');
+        if (fileInp) {
+          fileInp.addEventListener('change', async (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            try {
+              const dataUrl = await compressImageFile(f);
+              document.getElementById('modalImgInput').value = dataUrl;
+              const prev = document.getElementById('modalImgPreview');
+              prev.src = dataUrl;
+              prev.classList.remove('hidden');
+              showToast('Фото сжато и готово к сохранению');
+            } catch (err) {
+              showToast('Не удалось обработать фото');
+            }
+          });
+        }
+
         document.getElementById('editModalBackdrop').classList.remove('hidden');
       }
 
@@ -1457,7 +1504,6 @@ create policy "Allow public update" on public.archive_store
         editingCtx = null;
       }
 
-      // ---------- Events ----------
       function exportJson() {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
@@ -1465,41 +1511,64 @@ create policy "Allow public update" on public.archive_store
         a.download = `kozlov-michurinsk-db-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
-        showToast('Резервная копия JSON скачана');
+        showToast('JSON скачан');
       }
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchSection(btn.dataset.section));
+      function toggleTheme() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('km_admin_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      }
+
+      function logout() {
+        sessionStorage.removeItem(SESSION_KEY);
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginPassword').value = '';
+      }
+
+      // Events
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.section)));
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.jump)));
+      document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => openEditModal(btn.dataset.add)));
+      document.querySelectorAll('[data-quick-add]').forEach(btn => btn.addEventListener('click', () => openEditModal(btn.dataset.quickAdd)));
+
+      document.getElementById('siteContentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sc = Object.assign({}, DEFAULT_SITE_CONTENT, state.siteContent || {});
+        document.querySelectorAll('[data-sc-field]').forEach(el => {
+          sc[el.getAttribute('data-sc-field')] = el.value;
+        });
+        state.siteContent = sc;
+        saveState();
+        showToast('Тексты сайта сохранены');
       });
 
-      document.querySelectorAll('[data-add]').forEach(btn => {
-        btn.addEventListener('click', () => openEditModal(btn.dataset.add));
-      });
-      document.querySelectorAll('[data-quick-add]').forEach(btn => {
-        btn.addEventListener('click', () => openEditModal(btn.dataset.quickAdd));
+      document.getElementById('resetContentBtn').addEventListener('click', () => {
+        if (confirm('Вернуть все тексты сайта к исходным?')) {
+          state.siteContent = Object.assign({}, DEFAULT_SITE_CONTENT);
+          fillSiteContentForm();
+          saveState();
+          showToast('Исходные тексты восстановлены');
+        }
       });
 
       document.addEventListener('click', (e) => {
         const editBtn = e.target.closest('[data-edit]');
-        if (editBtn) {
-          openEditModal(editBtn.dataset.edit, editBtn.dataset.id);
-          return;
-        }
+        if (editBtn) { openEditModal(editBtn.dataset.edit, editBtn.dataset.id); return; }
         const delBtn = e.target.closest('[data-del]');
         if (delBtn) {
           const { del: type, id } = delBtn.dataset;
-          if (confirm('Удалить эту запись из базы данных?')) {
+          if (confirm('Удалить запись?')) {
             state[type] = (state[type] || []).filter(x => x.id !== id);
             saveState();
-            showToast('Запись удалена');
+            showToast('Удалено');
           }
           return;
         }
         const delUser = e.target.closest('[data-del-user]');
         if (delUser) {
-          const idx = Number(delUser.dataset.delUser);
           if (confirm('Удалить пользователя?')) {
-            state.users.splice(idx, 1);
+            state.users.splice(Number(delUser.dataset.delUser), 1);
             saveState();
             showToast('Пользователь удалён');
           }
@@ -1523,8 +1592,7 @@ create policy "Allow public update" on public.archive_store
           const idx = arr.findIndex(x => x.id === editingCtx.id);
           if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], obj);
         } else {
-          const prefix = editingCtx.type[0];
-          obj.id = prefix + Date.now();
+          obj.id = editingCtx.type[0] + Date.now();
           arr.unshift(obj);
         }
         state[editingCtx.type] = arr;
@@ -1535,9 +1603,7 @@ create policy "Allow public update" on public.archive_store
 
       document.getElementById('closeModalBtn').addEventListener('click', closeModal);
       document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-      document.getElementById('editModalBackdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'editModalBackdrop') closeModal();
-      });
+      document.getElementById('editModalBackdrop').addEventListener('click', (e) => { if (e.target.id === 'editModalBackdrop') closeModal(); });
 
       ['searchMemories', 'filterEra'].forEach(id => document.getElementById(id).addEventListener('input', renderMemories));
       ['searchCrafts', 'filterCraftCat'].forEach(id => document.getElementById(id).addEventListener('input', renderCrafts));
@@ -1545,9 +1611,9 @@ create policy "Allow public update" on public.archive_store
       ['searchDialogues', 'filterDialogueTag'].forEach(id => document.getElementById(id).addEventListener('input', renderDialogues));
       document.getElementById('searchUsers').addEventListener('input', renderUsers);
 
-      document.getElementById('quickExportBtn').addEventListener('click', exportJson);
       document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
       document.getElementById('quickCloudPushBtn').addEventListener('click', () => pushToCloud(false));
+      document.getElementById('quickPullBtn').addEventListener('click', () => pullFromCloud(false));
 
       document.getElementById('importJsonInput').addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -1557,11 +1623,12 @@ create policy "Allow public update" on public.archive_store
           try {
             const parsed = JSON.parse(reader.result);
             state = Object.assign(JSON.parse(JSON.stringify(EMPTY_DATA)), parsed);
+            state.siteContent = Object.assign({}, DEFAULT_SITE_CONTENT, parsed.siteContent || {});
+            fillSiteContentForm();
             saveState();
-            showToast('База импортирована из JSON');
-            logSync(`Импортирован файл ${file.name}`);
+            showToast('JSON импортирован');
           } catch (err) {
-            showToast('Ошибка чтения JSON файла');
+            showToast('Ошибка JSON файла');
           }
         };
         reader.readAsText(file);
@@ -1569,7 +1636,7 @@ create policy "Allow public update" on public.archive_store
       });
 
       document.getElementById('clearDbBtn').addEventListener('click', () => {
-        if (confirm('Очистить локальную базу данных в этом браузере? Перед этим лучше скачать JSON-копию.')) {
+        if (confirm('Очистить локальную базу?')) {
           state = JSON.parse(JSON.stringify(EMPTY_DATA));
           saveState(true);
           showToast('Локальная база очищена');
@@ -1585,37 +1652,18 @@ create policy "Allow public update" on public.archive_store
           autoSync: document.getElementById('sbAutoSync').checked
         };
         saveCloudCfg();
-        showToast('Настройки Supabase сохранены');
-        logSync('Настройки подключения сохранены.');
+        showToast('Настройки сохранены');
       });
       document.getElementById('testCloudBtn').addEventListener('click', testCloudConnection);
       document.getElementById('pushCloudBtn').addEventListener('click', () => pushToCloud(false));
-      document.getElementById('pullCloudBtn').addEventListener('click', pullFromCloud);
+      document.getElementById('pullCloudBtn').addEventListener('click', () => pullFromCloud(false));
 
-      document.getElementById('copySqlBtn').addEventListener('click', async () => {
-        const sql = document.getElementById('sqlSnippet').textContent;
-        try {
-          await navigator.clipboard.writeText(sql);
-          showToast('SQL скопирован');
-        } catch (e) {
-          showToast('Выделите и скопируйте SQL вручную');
-        }
-      });
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+      if (localStorage.getItem('km_admin_theme') === 'dark') document.body.classList.add('dark');
 
-      document.getElementById('themeToggleBtn').addEventListener('click', () => {
-        document.body.classList.toggle('dark');
-        localStorage.setItem('km_admin_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-      });
-      if (localStorage.getItem('km_admin_theme') === 'dark') {
-        document.body.classList.add('dark');
-      }
-
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        sessionStorage.removeItem(SESSION_KEY);
-        document.getElementById('appShell').classList.add('hidden');
-        document.getElementById('loginScreen').classList.remove('hidden');
-        document.getElementById('loginPassword').value = '';
-      });
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
 
       initAuth();
     })();
